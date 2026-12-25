@@ -213,11 +213,11 @@ async function bust(url) {
       if(w<.03||w<.92*(1.-l)+.02) discard;
       vec3 c=texture2D(map,u).rgb;
       float g=dot(c,vec3(.3,.59,.11));
-      c=mix(vec3(g),c,.86)*1.22; c=mix(c,c*vec3(1.06,.98,.92)+vec3(.0,.02,.03),.8);
+      float face=smoothstep(.44,.5,u.y); c=mix(vec3(g),c,.86)*mix(1.22,1.1,face); c=mix(c,c*vec3(1.06,.98,.92)+vec3(.0,.02,.03),.8);
       vec3 line=mix(vec3(1.,.77,.59),vec3(.93,.96,.95),l);
       c=mix(c,line*(.45+g*.8),smoothstep(.8,.3,w));
-      c+=vec3(1.,.55,.32)*pow(clamp(1.-abs(n.z),0.,1.),2.)*.35;
-      float sweep=exp(-pow((u.y-fract(t*.11)*1.5+.2)*26.,2.)); c+=vec3(1.,.8,.6)*sweep*.28;
+      c+=vec3(1.,.55,.32)*pow(clamp(1.-abs(n.z),0.,1.),2.)*.35*(1.-face*.6);
+      float sweep=exp(-pow((u.y-fract(t*.11)*1.5+.2)*26.,2.)); c+=vec3(1.,.8,.6)*sweep*.28*(1.-face*.85);
       if(!gl_FrontFacing) c=mix(vec3(.04,.2,.25),vec3(1.,.77,.59),step(.72,l)*.8);
       gl_FragColor=vec4(c,1.);
     }` }));
