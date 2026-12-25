@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prem Kumar</title>
+<meta name="claude:search" content="Personal portfolio of Prem Kumar, a machine learning and web developer. Visitors sail a small boat across a 3D sea at dusk, docking at islands for projects, experience and contact, or scroll a normal page with the same content. Teal water, peach sky, a holographic 3D bust. Also: interactive resume, 3D portfolio game, developer website.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prem Kumar builds machine learning and web projects. Sail through them in 3D, or read them on the page.">
+<meta name="theme-color" content="#06222b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2306222b'/><path d='M17 4v17h11z' fill='%23ffc496'/><path d='M15 9v12H7z' fill='%23eef5f2'/><path d='M4 23h24l-4 5H8z' fill='%23ff7d4d'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<canvas id="sea" aria-hidden="true"></canvas>
+
+<header id="top">
+  <nav aria-label="Main">
+    <a class="logo" href="#top">Prem Kumar</a>
+    <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="hero">
+    <h1>Prem Kumar</h1>
+    <p>I build machine learning models and the web apps that put them to use. My work is spread across this sea. Sail out and find it, or keep scrolling to read it.</p>
+    <div class="acts">
+      <button id="enter" class="btn sun" type="button">Set sail</button>
+      <a class="btn ghost" href="#projects">See projects</a>
+    </div>
+  </div>
+  <img class="fallback" src="assets/engraving.webp" alt="" width="1450" height="1550">
+</header>
+
+<main>
+  <section id="about" class="peach">
+    <img src="assets/engraving.webp" alt="Engraved line portrait of Prem Kumar" width="1450" height="1550" loading="lazy">
+    <div>
+      <h2>Data in, something useful out</h2>
+      <p>I like the whole path: cleaning a messy dataset, training a model on it, then building the page where someone can actually use the result. My projects run from train delays and cricket seasons to a webcam that lets you draw in the air.</p>
+      <p>I study for a B.Sc. at Guru Nanak College, and I’m looking for an artificial intelligence internship.</p>
+      <p class="how">Both portraits here come from one ordinary photo. Meta’s MapAnything model measured its depth, and the 3D bust and the engraved lines are drawn from that scan. The blazer was tailored in code.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Six islands, six projects</h2>
+    <div id="list"></div>
+  </section>
+
+  <section id="skills" class="foam">
+    <h2>What’s in the hold</h2>
+    <dl id="hold"></dl>
+  </section>
+
+  <section id="experience">
+    <h2>Logbook</h2>
+    <div class="log">
+      <article><p>February 2026</p><h3>Website Developer Intern</h3><p>Geometriccae Engineering Services (GES)</p></article>
+      <article><p>Education</p><h3>B.Sc.</h3><p>Guru Nanak College</p></article>
+    </div>
+  </section>
+
+  <section id="contact" class="sunset">
+    <h2>Have an AI internship, or a project that needs a hand?</h2>
+    <div class="acts" id="links"></div>
+  </section>
+</main>
+<footer><span>Prem Kumar</span><button id="again" type="button">Sail the 3D version</button></footer>
+
+<div id="hud" hidden>
+  <div class="bar">
+    <button id="leave" class="btn dark" type="button">Leave the sea</button>
+    <p id="score" role="status"></p>
+    <button id="mute" class="btn dark" type="button" aria-pressed="false">Sound on</button>
+  </div>
+  <div id="labels" aria-hidden="true"></div>
+  <p id="hint"></p>
+  <aside id="card" aria-live="polite" hidden></aside>
+  <div id="chart">
+    <button id="chartbtn" type="button" aria-expanded="false" aria-controls="ports"><canvas id="map" width="300" height="300"></canvas><span>Chart</span></button>
+    <div id="ports" hidden><p>Pick a place and the boat takes you there.</p><ul></ul></div>
+  </div>
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <p id="toast" role="status"></p>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
