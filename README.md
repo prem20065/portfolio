@@ -12,7 +12,7 @@ Open http://localhost:8080. Opening `index.html` directly won't work, because br
 
 ## Change it
 
-- `js/data.js`: all projects, skills, experience and contact links. Set `email` and `linkedin` here to show those buttons.
+- `js/data.js`: all projects, skills, experience and contact links. `email` and `linkedin` are set here; empty either one to hide its button.
 - `index.html`: the intro and about text, and the logbook entries.
 - `js/world.js`: the sea, islands, boat and bust. `js/main.js`: the page, score and cards.
 - `tools/shots.cjs`: retakes the island pictures after you change a model.

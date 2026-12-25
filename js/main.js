@@ -67,7 +67,7 @@ function discover(id) {
 function dock(p) {
   const c = $('#card');
   if (!p) { c.hidden = true; return; }
-  c.innerHTML = `<h3>${esc(p.name)}</h3><p class="lead">${esc(p.line)}</p><p>${esc(p.text)}</p>${p.tags.length ? `<p class="tags">${p.tags.map(esc).join(', ')}</p>` : ''}${p.url ? `<a class="btn dark" href="${esc(p.url)}">${esc(p.urlText || 'View the code')}</a>` : ''}`;
+  c.innerHTML = `<h3>${esc(p.name)}</h3><p class="lead">${esc(p.line)}</p><p>${esc(p.text)}</p>${p.tags.length ? `<p class="tags">${p.tags.map(esc).join(', ')}</p>` : ''}${p.url ? `<a class="btn dark" href="${esc(p.url)}">${esc(p.urlText || 'View the code')}</a>` : ''}${p.more ? `<p class="go">${p.more.map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('')}</p>` : ''}`;
   c.hidden = false; c.scrollTop = 0;
   const fresh = discover(p.id), line = { experience: 'work', contact: 'contact2' }[p.id] || p.id;
   world.mood(fresh ? 'cheer' : 'wave', fresh ? 2.6 : 1.8); say(fresh ? line : 'again', 2800);

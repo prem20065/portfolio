@@ -1,8 +1,8 @@
 // Everything the site says lives here. Edit this file to update the page and the game together.
 export const me = {
   github: 'https://github.com/prem20065',
-  email: '',      // add an address to show an email button
-  linkedin: '',   // add a profile URL to show a LinkedIn button
+  email: 'premkumar200605@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/prem-kumar-769379219',
 };
 
 // at: [x, z] position in the sea, r: island radius, kind: which model world.js builds there
@@ -48,8 +48,8 @@ export const places = [
     tags: ['DSA', 'DBMS', 'OOP'], url: '' },
   { id: 'contact', name: 'Lighthouse', kind: 'light', at: [4, 72], r: 8,
     line: 'Say hello.',
-    text: 'I’m looking for an artificial intelligence internship. My code is on GitHub.',
-    tags: [], url: me.github, urlText: 'Open GitHub' },
+    text: 'I’m looking for an artificial intelligence internship. Email me or find me on LinkedIn.',
+    tags: [], url: `mailto:${me.email}`, urlText: me.email, more: [['LinkedIn', me.linkedin], ['GitHub', me.github]] },
 ];
 
 export const skills = [
