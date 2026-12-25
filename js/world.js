@@ -162,19 +162,19 @@ const build = {
 
 // ---------- captain and boat ----------
 function captain() {
-  const g = new T.Group(), skin = mat(0x6e4128, { flatShading: false, roughness: 0.6 }), suit = mat(0x14323f, { flatShading: false }), hair = mat(0x0c0a0c);
-  const tee = paint(64, 128, (c) => { c.fillStyle = '#f6eeea'; c.fillRect(0, 0, 64, 128); c.fillStyle = '#2a2024'; for (let i = 0; i < 8; i++) c.fillRect(0, i * 16 + 4, 64, 7); });
-  for (const s of [-1, 1]) { add(g, new T.CapsuleGeometry(0.13, 0.62, 4, 10), mat(0x1b2327, { flatShading: false }), s * 0.16, 0.45); add(g, box(0.2, 0.12, 0.38), 0xf3e9df, s * 0.16, 0.06, 0.06); }
+  const g = new T.Group(), skin = mat(0x6e4128, { flatShading: false, roughness: 0.6 }), suit = mat(0x232c38, { flatShading: false }), hair = mat(0x0c0a0c);
+  for (const s of [-1, 1]) { add(g, new T.CapsuleGeometry(0.13, 0.62, 4, 10), suit, s * 0.16, 0.45); add(g, box(0.2, 0.12, 0.38), 0x120d0c, s * 0.16, 0.06, 0.06); }
   const body = add(g, new T.CapsuleGeometry(0.33, 0.55, 6, 16), suit, 0, 1.2); body.scale.z = 0.66;
-  add(g, box(0.27, 0.62, 0.06), new T.MeshStandardMaterial({ map: tee }), 0, 1.3, 0.2);
+  add(g, box(0.27, 0.62, 0.06), 0xf4f4f2, 0, 1.3, 0.2); add(g, box(0.08, 0.5, 0.03), 0xa81e22, 0, 1.33, 0.24);
   for (const s of [-1, 1]) { add(g, box(0.12, 0.66, 0.07), suit, s * 0.15, 1.3, 0.225, 0, 0, s * -0.2); }
   add(g, cyl(0.12, 0.13, 0.2, 10), skin, 0, 1.76); const head = new T.Group(); head.position.y = 2.1; g.add(head);
   add(head, new T.SphereGeometry(0.29, 20, 16), skin).scale.set(0.92, 1.12, 0.95);
   for (const s of [-1, 1]) { add(head, ball(0.065, 1), skin, s * 0.275, -0.01, 0); add(head, new T.SphereGeometry(0.045, 8, 8), 0xffffff, s * 0.105, 0.03, 0.248); add(head, new T.SphereGeometry(0.027, 8, 8), 0x130b09, s * 0.105, 0.03, 0.285); add(head, box(0.12, 0.028, 0.03), hair, s * 0.105, 0.115, 0.262, 0, 0, s * -0.1); }
   add(head, new T.ConeGeometry(0.045, 0.12, 6), skin, 0, -0.03, 0.285); add(head, box(0.15, 0.028, 0.03), hair, 0, -0.105, 0.268); add(head, box(0.1, 0.022, 0.02), 0x9a4f44, 0, -0.155, 0.255);
   for (let i = 0; i < 46; i++) { const a = i * 2.4, k = i / 46, y = 0.36 - k * 0.27, r = 0.1 + Math.sqrt(k) * 0.2, z = Math.sin(a) * r - 0.03; if (z > 0.17 && y < 0.17) continue; add(head, ball(0.085 + (i % 3) * 0.014, 0), hair, Math.cos(a) * r, y, z, i, i); }
-  const arm = (s, x) => { const a = new T.Group(); a.position.set(s * 0.37, 1.55, 0); a.rotation.set(x, 0, s * 0.16); g.add(a); add(a, new T.CapsuleGeometry(0.1, 0.55, 4, 10), suit, 0, -0.33); add(a, ball(0.095, 2), skin, 0, -0.74); return a; };
-  arm(1, 0); arm(-1, -0.9);
+  for (const s of [-1, 1]) { add(head, box(0.17, 0.115, 0.03), mat(0xc4561a, { emissive: 0xc4561a, emissiveIntensity: 0.35, roughness: 0.2 }), s * 0.105, 0.03, 0.31); add(head, box(0.02, 0.025, 0.3), 0x3a3431, s * 0.255, 0.05, 0.17); } add(head, box(0.4, 0.022, 0.03), 0x3a3431, 0, 0.09, 0.31);
+  const limb = (a, b, r, m) => { const d = b.clone().sub(a), o = add(g, new T.CapsuleGeometry(r, d.length(), 4, 10), m); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); };
+  for (const s of [-1, 1]) { const A = new T.Vector3(s * 0.34, 1.52, 0), E = new T.Vector3(s * 0.68, 1.16, -0.08), F = new T.Vector3(s * 0.36, 0.94, 0.12); limb(A, E, 0.095, suit); limb(E, F, 0.085, suit); add(g, ball(0.095, 2), skin, s * 0.34, 0.92, 0.14); }
   return { g, head };
 }
 function boat() {
@@ -198,7 +198,7 @@ async function bust(url) {
   const geo = new T.PlaneGeometry(data.w * K, H, nx, ny), p = geo.attributes.position, wt = new Float32Array(p.count), loose = [];
   for (let j = 0, i = 0; j <= ny; j++) for (let x = 0; x <= nx; x++, i++) {
     const o = (j * s * data.w + x * s) * 4, d = (data.data[o] * 256 + data.data[o + 1]) / 65535; wt[i] = data.data[o + 2] / 255;
-    p.setZ(i, (0.5 - d) * 4.6);
+    p.setZ(i, (0.5 - d) * 2.9);
     if (wt[i] > 0.06 && wt[i] < 0.75 && Math.random() < (small ? 0.4 : 0.16)) loose.push(p.getX(i), p.getY(i), p.getZ(i), Math.random());
   }
   geo.setAttribute('w', new T.BufferAttribute(wt, 1)); geo.computeVertexNormals();
@@ -226,7 +226,13 @@ async function bust(url) {
   const dust = new T.Points(pg, new T.ShaderMaterial({ uniforms: { t: uni.t, show: uni.show, px: { value: 1 } }, transparent: true, depthWrite: false,
     vertexShader: 'attribute float r;uniform float t,show,px;varying float a;void main(){float k=fract(r*7.+t*(.05+r*.06));vec3 p=position;float s=sign(p.x)*(.4+r);p+=vec3(s*k*3.4,k*k*2.6+sin(t+r*40.)*.1,k*(r-.5)*5.);a=(1.-k)*min(1.,k*8.)*show;vec4 v=modelViewMatrix*vec4(p,1.);gl_PointSize=px*(26.+r*34.)/-v.z;gl_Position=projectionMatrix*v;}',
     fragmentShader: 'varying float a;void main(){vec2 c=abs(gl_PointCoord-.5);if(c.y>.17)discard;gl_FragColor=vec4(1.,.84,.68,a*.9);}' }));
-  dust.frustumCulled = false; const g = new T.Group(); g.add(m, dust); g.position.y = 6.3; return { g, uni, dust };
+  dust.frustumCulled = false; // stance: straighten the head tilt and lean back so the chin lifts
+  const lean = new T.Group(); lean.add(m, dust); lean.rotation.set(-0.13, 0, 0.13); lean.position.set(-0.2, 0.25, 0);
+  const halo = new T.Group(), hm = (c, o) => new T.MeshBasicMaterial({ color: c, transparent: true, opacity: o, side: T.DoubleSide, depthWrite: false, fog: false, blending: T.AdditiveBlending }); halo.position.set(0.3, 4.2, -2.6);
+  const arcs = [[4.6, 4.68, 0, 5.2, 0.85], [5.0, 5.24, 0.4, 1.5, 0.5], [5.0, 5.24, 3.3, 1.1, 0.5], [5.55, 5.6, 1, 4.4, 0.6]].map(([a, b, from, len, o], i) => { const q = new T.Mesh(new T.RingGeometry(a, b, 90, 1, from, len), hm(i % 2 ? 0xffb27a : 0xfff0dc, o)); halo.add(q); return q; });
+  const dial = new T.Group(); halo.add(dial); for (let i = 0; i < 72; i++) { const a = (i / 72) * TAU, l = i % 6 ? 0.14 : 0.34, q = new T.Mesh(new T.PlaneGeometry(0.035, l), hm(0xfff0dc, 0.7)); q.position.set(Math.cos(a) * (6 + l / 2), Math.sin(a) * (6 + l / 2), 0); q.rotation.z = a - Math.PI / 2; dial.add(q); }
+  const spin = (t) => { arcs.forEach((q, i) => { q.rotation.z = t * [0.12, -0.2, -0.2, 0.07][i]; }); dial.rotation.z = -t * 0.04; };
+  const g = new T.Group(); g.add(halo, lean); g.position.y = 6.3; return { g, uni, dust, spin };
 }
 
 const SKY = `vec3 sky(vec3 d){float y=max(d.y,0.);vec3 a=vec3(1.,.74,.55),b=vec3(.84,.6,.53),c=vec3(.2,.44,.5),e=vec3(.03,.16,.21);
@@ -308,9 +314,9 @@ export async function createWorld({ canvas, labels, stick, map, ports, skills, f
   }
   function homeView() {
     const wide = vw / vh > 0.95, a = still ? 0.12 : 0.1 + Math.sin(t * 0.18) * 0.13 + mx * 0.3, d = wide ? 26 : 34;
-    eye.set(Math.sin(a) * d, 6.2 - myy * 1.6, Math.cos(a) * d);
+    eye.set(Math.sin(a) * d, 3 - myy * 1.4, Math.cos(a) * d);
     S.g.rotation.y = a * 0.72;
-    const half = Math.tan((cam.fov * Math.PI) / 360) * d; if (wide) look.set(-half * cam.aspect * 0.47 * Math.cos(a), 6.3, half * cam.aspect * 0.47 * Math.sin(a)); else look.set(0, 1.9, 0);
+    const half = Math.tan((cam.fov * Math.PI) / 360) * d; if (wide) look.set(-half * cam.aspect * 0.47 * Math.cos(a), 6.9, half * cam.aspect * 0.47 * Math.sin(a)); else look.set(0, 2.6, 0);
   }
   function drive(dt) {
     let th = 0, tu = 0;
@@ -343,12 +349,12 @@ export async function createWorld({ canvas, labels, stick, map, ports, skills, f
     for (const p of list) { const d = Math.hypot(my.x - p.at[0], my.z - p.at[1]); v.set(p.at[0], p.top + 1, p.at[1]).project(cam); const vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 && d < 105 && p !== docked; p.el.style.display = vis ? '' : 'none'; if (vis) { p.el.style.transform = `translate(${((v.x + 1) / 2) * vw}px,${((1 - v.y) / 2) * vh}px) translate(-50%,-100%)`; p.el.style.opacity = clamp(1.6 - d / 75, 0.35, 1); } }
   }
   function step(dt, snap) {
-    size(); t += dt; u.t.value = t; S.uni.t.value = t; S.uni.show.value = still ? 1.2 : Math.min(1.2, S.uni.show.value + dt * 0.5); ping += dt; if (on && ping > 7) ping = 0; u.ping.value = ping;
+    size(); t += dt; u.t.value = t; S.uni.t.value = t; S.spin(t); S.uni.show.value = still ? 1.2 : Math.min(1.2, S.uni.show.value + dt * 0.5); ping += dt; if (on && ping > 7) ping = 0; u.ping.value = ping;
     if (on) { S.g.rotation.y = 0; drive(dt); chase(); } else homeView();
     const k = snap ? 1 : 1 - Math.exp(-dt * (on ? 3.2 : 2.6)); cam.position.lerp(eye, k); lookNow.lerp(look, k); cam.lookAt(lookNow);
     dome.position.copy(cam.position); sea.position.set(cam.position.x, 0, cam.position.z);
     const h = waveAt(my.x, my.z, t), f = waveAt(my.x + Math.sin(my.a) * 2, my.z + Math.cos(my.a) * 2, t); u.me.value.set(my.x, 0, my.z); B.g.visible = on; wake.visible = on;
-    B.g.position.set(my.x, h + 0.25 + my.v * 0.025, my.z); B.g.rotation.set(-(f - h) * 0.35 - my.v * 0.006, my.a, -my.s * 0.2, 'YXZ'); B.sails.forEach((s) => { s.scale.x = 0.4 + my.v * 0.07; s.rotation.y = 0.75 + my.s * 0.3; }); B.ring.material.emissiveIntensity = 1.2 + my.v * 0.08; B.cap.head.rotation.y = my.s * 0.5; B.flag.rotation.y = Math.sin(t * 6) * 0.25;
+    B.g.position.set(my.x, h + 0.25 + my.v * 0.025, my.z); B.g.rotation.set(-(f - h) * 0.35 - my.v * 0.006, my.a, -my.s * 0.2, 'YXZ'); B.sails.forEach((s) => { s.scale.x = 0.4 + my.v * 0.07; s.rotation.y = 0.75 + my.s * 0.3; }); B.ring.material.emissiveIntensity = 1.2 + my.v * 0.08; B.cap.head.rotation.set(-0.2, my.s * 0.5, 0); B.flag.rotation.y = Math.sin(t * 6) * 0.25;
     for (const p of list) if (p.tick && (on || !frames)) p.tick(t); for (const o of orbs) { o.g.position.y = waveAt(o.at[0], o.at[1], t); o.r.rotation.set(t * 0.9 + o.i, t * 0.6, 0); o.g.children[0].rotation.y = t; }
     if (party) { party.k += dt; party.o.material.opacity = Math.max(0, 1 - party.k / 7); const p = party.o.geometry.attributes.position; for (let i = 0; i < p.count; i++) { party.v[i * 3 + 1] -= dt * 5; for (let j = 0; j < 3; j++) p.array[i * 3 + j] += party.v[i * 3 + j] * dt; } p.needsUpdate = true; if (party.k > 7) { scene.remove(party.o); party = null; } }
     R.render(scene, cam); if (on) { tags(); if (frames % 3 === 0) chart(); } frames++;

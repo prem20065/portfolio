@@ -19,5 +19,5 @@ Open http://localhost:8080. Opening `index.html` directly won't work, because br
 
 ## Credits
 
-- The bust and engraving come from one photo, with depth measured by Meta's [MapAnything](https://github.com/facebookresearch/map-anything) (`map-anything-apache` weights, Apache 2.0). The blazer is painted on in code.
+- The bust and engraving come from one photo, with depth measured by Meta's [MapAnything](https://github.com/facebookresearch/map-anything) (`map-anything-apache` weights, Apache 2.0). The suit and glasses are painted on in code.
 - [three.js](https://threejs.org) 0.188.0 is bundled in `vendor/` (MIT).
