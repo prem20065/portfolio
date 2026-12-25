@@ -383,7 +383,7 @@ export async function createWorld({ canvas, labels, stick, map, say, ports, skil
     if (party) { party.k += dt; party.o.material.opacity = Math.max(0, 1 - party.k / 7); const p = party.o.geometry.attributes.position; for (let i = 0; i < p.count; i++) { party.v[i * 3 + 1] -= dt * 5; for (let j = 0; j < 3; j++) p.array[i * 3 + j] += party.v[i * 3 + j] * dt; } p.needsUpdate = true; if (party.k > 7) { scene.remove(party.o); party = null; } }
     R.render(scene, cam);
     if (on) sayAt.set(B.g.position.x, B.g.position.y + 4.6, B.g.position.z).project(cam); else { sayAt.set(0, 10.6, 0).project(cam); bustAt.x = ((sayAt.x + 1) / 2) * vw; bustAt.y = ((1 - sayAt.y) / 2) * vh; bustAt.r = vh * 0.24; }
-    { const w = say.offsetWidth, x = ((sayAt.x + 1) / 2) * vw, y = ((1 - sayAt.y) / 2) * vh; say.style.transform = `translate(${clamp(on ? x - w - 34 : x - w - vh * 0.13, 12, Math.max(12, vw - w - 12))}px,${clamp(on ? y - 30 : y - vh * 0.13, 66, vh - 80)}px)`; }
+    { const card = say.nextElementSibling.querySelector('#card'), floor = on && docked && vw <= 760 ? Math.max(66, card.offsetTop - say.offsetHeight - 10) : vh - 80, w = say.offsetWidth, x = ((sayAt.x + 1) / 2) * vw, y = ((1 - sayAt.y) / 2) * vh; say.style.transform = `translate(${clamp(on ? x - w - 34 : x - w - vh * 0.13, 12, Math.max(12, vw - w - 12))}px,${clamp(on ? y - 30 : y - vh * 0.13, 66, floor)}px)`; }
     if (on) { tags(); if (frames % 3 === 0) chart(); } frames++;
   }
   function loop(now) {
