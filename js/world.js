@@ -171,11 +171,26 @@ function captain() {
   add(head, new T.SphereGeometry(0.29, 20, 16), skin).scale.set(0.92, 1.12, 0.95);
   for (const s of [-1, 1]) { add(head, ball(0.065, 1), skin, s * 0.275, -0.01, 0); add(head, new T.SphereGeometry(0.045, 8, 8), 0xffffff, s * 0.105, 0.03, 0.248); add(head, new T.SphereGeometry(0.027, 8, 8), 0x130b09, s * 0.105, 0.03, 0.285); add(head, box(0.12, 0.028, 0.03), hair, s * 0.105, 0.115, 0.262, 0, 0, s * -0.1); }
   add(head, new T.ConeGeometry(0.045, 0.12, 6), skin, 0, -0.03, 0.285); add(head, box(0.15, 0.028, 0.03), hair, 0, -0.105, 0.268); add(head, box(0.1, 0.022, 0.02), 0x9a4f44, 0, -0.155, 0.255);
-  for (let i = 0; i < 46; i++) { const a = i * 2.4, k = i / 46, y = 0.36 - k * 0.27, r = 0.1 + Math.sqrt(k) * 0.2, z = Math.sin(a) * r - 0.03; if (z > 0.17 && y < 0.17) continue; add(head, ball(0.085 + (i % 3) * 0.014, 0), hair, Math.cos(a) * r, y, z, i, i); }
-  for (const s of [-1, 1]) { add(head, box(0.17, 0.115, 0.03), mat(0xc4561a, { emissive: 0xc4561a, emissiveIntensity: 0.35, roughness: 0.2 }), s * 0.105, 0.03, 0.31); add(head, box(0.02, 0.025, 0.3), 0x3a3431, s * 0.255, 0.05, 0.17); } add(head, box(0.4, 0.022, 0.03), 0x3a3431, 0, 0.09, 0.31);
-  const limb = (a, b, r, m) => { const d = b.clone().sub(a), o = add(g, new T.CapsuleGeometry(r, d.length(), 4, 10), m); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); };
-  for (const s of [-1, 1]) { const A = new T.Vector3(s * 0.34, 1.52, 0), E = new T.Vector3(s * 0.68, 1.16, -0.08), F = new T.Vector3(s * 0.36, 0.94, 0.12); limb(A, E, 0.095, suit); limb(E, F, 0.085, suit); add(g, ball(0.095, 2), skin, s * 0.34, 0.92, 0.14); }
-  return { g, head };
+  const crop = add(head, new T.SphereGeometry(0.305, 20, 12, 0, TAU, 0, 1.42), hair, 0, 0.045, -0.035, -0.32); crop.scale.set(0.96, 1.06, 1);
+  for (let i = 0; i < 9; i++) add(head, new T.CapsuleGeometry(0.045, 0.2, 3, 6), hair, -0.17 + i * 0.043, 0.33 + Math.sin((i / 8) * Math.PI) * 0.035, 0.1, 1.15, 0, 0.35);
+  for (const s of [-1, 1]) { add(head, box(0.17, 0.115, 0.03), mat(0x1b2a3c, { roughness: 0.15, metalness: 0.4 }), s * 0.105, 0.03, 0.31); add(head, box(0.02, 0.025, 0.3), 0xe0a550, s * 0.255, 0.05, 0.17); } add(head, box(0.4, 0.022, 0.03), 0xe0a550, 0, 0.09, 0.31);
+  // arms: shoulder and elbow joints, so poses can blend
+  const arms = [-1, 1].map((s) => {
+    const sh = new T.Group(), el = new T.Group(); sh.position.set(s * 0.34, 1.52, 0); el.position.y = -0.46; g.add(sh); sh.add(el);
+    add(sh, new T.CapsuleGeometry(0.095, 0.4, 4, 10), suit, 0, -0.23); add(el, new T.CapsuleGeometry(0.085, 0.3, 4, 10), suit, 0, -0.18); add(el, cyl(0.082, 0.082, 0.05, 10), 0xf4f4f2, 0, -0.37); add(el, ball(0.095, 2), skin, 0, -0.45);
+    return { s, sh, el };
+  });
+  // [shoulder forward, shoulder out, elbow in, elbow forward] for the left arm, then the right
+  const P = { hips: [[0, 0.85, -1.75, 0.35], [0, 0.85, -1.75, 0.35]], wave: [[0, 0.85, -1.75, 0.35], [0, 2.35, 0.55, 0]], cheer: [[0, 2.6, 0.25, 0], [0, 2.6, 0.25, 0]], shock: [[-1.5, 0.5, -0.5, -0.9], [-1.5, 0.5, -0.5, -0.9]], point: [[0, 0.85, -1.75, 0.35], [-1.5, 0.15, 0, 0]], think: [[-0.5, 0.2, -1.5, -0.6], [-0.95, 0.1, -0.35, -1.85]] };
+  const now = [[0, 0.85, -1.75, 0.35], [0, 0.85, -1.75, 0.35]]; let face = 0;
+  const act = (mood, t, dt, steer) => {
+    const k = 1 - Math.exp(-dt * 9), to = P[mood] || P.hips;
+    arms.forEach((a, i) => { for (let j = 0; j < 4; j++) now[i][j] += (to[i][j] - now[i][j]) * k; const [f, o, e, ef] = now[i], wag = mood === 'wave' && i ? Math.sin(t * 10) * 0.35 : mood === 'cheer' ? Math.sin(t * 12 + i) * 0.18 : 0; a.sh.rotation.set(f, 0, a.s * (o + wag * 0.4)); a.el.rotation.set(ef, 0, a.s * (e + wag)); });
+    const turn = mood === 'wave' || mood === 'cheer' || mood === 'think'; face += ((turn ? Math.PI * 0.9 : 0) - face) * (1 - Math.exp(-dt * 6)); g.rotation.y = face;
+    g.position.y = 1 + (mood === 'cheer' ? Math.abs(Math.sin(t * 7)) * 0.42 : 0); g.rotation.x = mood === 'shock' ? -0.22 : 0; g.rotation.z = -steer * 0.16;
+    head.rotation.set(mood === 'shock' ? 0.1 : mood === 'think' ? 0.05 : -0.2, steer * 0.5, mood === 'think' ? 0.15 : 0);
+  };
+  return { g, head, act };
 }
 function boat() {
   const g = new T.Group(), hull = new T.Shape(); hull.moveTo(0, 3.1); hull.quadraticCurveTo(1.35, 1.2, 1.05, -2.2); hull.lineTo(-1.05, -2.2); hull.quadraticCurveTo(-1.35, 1.2, 0, 3.1);
@@ -231,15 +246,23 @@ async function bust(url) {
   const halo = new T.Group(), hm = (c, o) => new T.MeshBasicMaterial({ color: c, transparent: true, opacity: o, side: T.DoubleSide, depthWrite: false, fog: false, blending: T.AdditiveBlending }); halo.position.set(0.3, 4.2, -2.6);
   const arcs = [[4.6, 4.68, 0, 5.2, 0.85], [5.0, 5.24, 0.4, 1.5, 0.5], [5.0, 5.24, 3.3, 1.1, 0.5], [5.55, 5.6, 1, 4.4, 0.6]].map(([a, b, from, len, o], i) => { const q = new T.Mesh(new T.RingGeometry(a, b, 90, 1, from, len), hm(i % 2 ? 0xffb27a : 0xfff0dc, o)); halo.add(q); return q; });
   const dial = new T.Group(); halo.add(dial); for (let i = 0; i < 72; i++) { const a = (i / 72) * TAU, l = i % 6 ? 0.14 : 0.34, q = new T.Mesh(new T.PlaneGeometry(0.035, l), hm(0xfff0dc, 0.7)); q.position.set(Math.cos(a) * (6 + l / 2), Math.sin(a) * (6 + l / 2), 0); q.rotation.z = a - Math.PI / 2; dial.add(q); }
-  const spin = (t) => { arcs.forEach((q, i) => { q.rotation.z = t * [0.12, -0.2, -0.2, 0.07][i]; }); dial.rotation.z = -t * 0.04; };
-  const g = new T.Group(); g.add(halo, lean); g.position.y = 6.3; return { g, uni, dust, spin };
+  let rx = 0, ry = 0, spinAt = 0, kick = 0, since = 9, kind = '', excite = 0;
+  const live = (t, dt, px, py, hot) => {
+    since += dt; excite += ((hot ? 1 : 0) - excite) * Math.min(1, dt * 5); kick *= Math.exp(-dt * 1.6);
+    const e = Math.exp(-since * 2.2), nod = kind === 'nod' ? Math.sin(since * 11) * 0.1 * e : 0, shake = kind === 'shake' ? Math.sin(since * 13) * 0.16 * e : 0, hop = kind === 'hop' ? Math.abs(Math.sin(since * 7)) * 0.8 * e : 0;
+    rx += (py * 0.16 - rx) * Math.min(1, dt * 3.5); ry += (px * 0.42 - ry) * Math.min(1, dt * 3.5);
+    lean.rotation.set(-0.13 + rx + nod - excite * 0.04, ry + shake, 0.13 + shake * 0.3); lean.position.y = 0.25 + hop + (still ? 0 : Math.sin(t * 1.1) * 0.08);
+    spinAt += dt * (1 + excite * 5 + kick * 9); arcs.forEach((q, i) => { q.rotation.z = spinAt * [0.12, -0.2, -0.2, 0.07][i]; }); dial.rotation.z = -spinAt * 0.04; halo.scale.setScalar(1 + kick * 0.09 + excite * 0.03); halo.rotation.y = ry * 0.4;
+  };
+  const feel = (k) => { kind = still ? '' : k; since = 0; kick = still ? 0 : 1; };
+  const g = new T.Group(); g.add(halo, lean); g.position.y = 6.3; return { g, uni, dust, live, feel };
 }
 
 const SKY = `vec3 sky(vec3 d){float y=max(d.y,0.);vec3 a=vec3(1.,.74,.55),b=vec3(.84,.6,.53),c=vec3(.2,.44,.5),e=vec3(.03,.16,.21);
   vec3 s=mix(a,b,smoothstep(0.,.09,y));s=mix(s,c,smoothstep(.05,.32,y));s=mix(s,e,smoothstep(.25,.8,y));
   float k=max(dot(d,sun),0.);s+=vec3(1.,.62,.36)*pow(k,14.)*.36;return s;}`;
 
-export async function createWorld({ canvas, labels, stick, map, ports, skills, found, dock, pick }) {
+export async function createWorld({ canvas, labels, stick, map, say, ports, skills, found, dock, pick, event }) {
   const R = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   let ratio = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.8);
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(42, 1, 0.3, 900); scene.fog = new T.Fog(0xd9a08a, 70, 260);
@@ -308,6 +331,7 @@ export async function createWorld({ canvas, labels, stick, map, ports, skills, f
   const up = (e) => { if (drag && e.pointerId === drag.id) { drag = null; stick.style.display = 'none'; } }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
 
   // ---------- loop ----------
+  let mood = 'hips', moodEnd = 0, hot = false, bumpAt = -9; const bustAt = { x: 0, y: 0, top: 0 }, sayAt = new T.Vector3(), feelCap = (m, sec) => { mood = m; moodEnd = t + sec; };
   let docked = null, last = 0, t = 0, ping = 3, seen = true, vw = 0, vh = 0, slow = 0, frames = 0; const eye = new T.Vector3(), look = new T.Vector3(), lookNow = new T.Vector3(0, 6, 0), v = new T.Vector3(), mg = map.getContext('2d');
   function size() {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || (w === vw && h === vh && R.getPixelRatio() === ratio)) return; vw = w; vh = h; R.setPixelRatio(ratio); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); S.dust.material.uniforms.px.value = (ratio * h) / 700; wake.material.uniforms.px.value = (ratio * h) / 700;
@@ -328,7 +352,7 @@ export async function createWorld({ canvas, labels, stick, map, ports, skills, f
       const e = wrap(want - my.a); tu = clamp(e * 2.4, -1, 1); th = Math.max(0.25, Math.cos(e)); if (d < goal.r + 5) { goal = null; th = 0; }
     }
     my.s += (tu - my.s) * Math.min(1, dt * 4); my.a += my.s * dt * 1.5; my.v += (th * 17 - my.v) * Math.min(1, dt * (th ? 1.1 : 1.5)); my.x += Math.sin(my.a) * my.v * dt; my.z += Math.cos(my.a) * my.v * dt;
-    for (const p of list) { const dx = my.x - p.at[0], dz = my.z - p.at[1], d = Math.hypot(dx, dz) || 1, m = p.r + 2.6; if (d < m) { my.x = p.at[0] + (dx / d) * m; my.z = p.at[1] + (dz / d) * m; my.v *= 0.94; } }
+    for (const p of list) { const dx = my.x - p.at[0], dz = my.z - p.at[1], d = Math.hypot(dx, dz) || 1, m = p.r + 2.6; if (d < m) { if ((keys.f || drag) && my.v > 7 && t - bumpAt > 4) { bumpAt = t; feelCap('shock', 1.3); event('bump'); } my.x = p.at[0] + (dx / d) * m; my.z = p.at[1] + (dz / d) * m; my.v *= 0.94; } }
     const d = Math.hypot(my.x, my.z); if (d > 118) { my.x *= 118 / d; my.z *= 118 / d; my.v *= 0.95; }
     let near = null; for (const p of list) if (Math.hypot(my.x - p.at[0], my.z - p.at[1]) < p.r + (p === docked ? 10.5 : 8)) near = p; if (near !== docked) { docked = near; dock(near); }
     for (const o of orbs) if (o.g.visible && Math.hypot(my.x - o.at[0], my.z - o.at[1]) < 3.6) { o.g.visible = false; pick(o); ping = 0; }
@@ -349,15 +373,18 @@ export async function createWorld({ canvas, labels, stick, map, ports, skills, f
     for (const p of list) { const d = Math.hypot(my.x - p.at[0], my.z - p.at[1]); v.set(p.at[0], p.top + 1, p.at[1]).project(cam); const vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 && d < 105 && p !== docked; p.el.style.display = vis ? '' : 'none'; if (vis) { p.el.style.transform = `translate(${((v.x + 1) / 2) * vw}px,${((1 - v.y) / 2) * vh}px) translate(-50%,-100%)`; p.el.style.opacity = clamp(1.6 - d / 75, 0.35, 1); } }
   }
   function step(dt, snap) {
-    size(); t += dt; u.t.value = t; S.uni.t.value = t; S.spin(t); S.uni.show.value = still ? 1.2 : Math.min(1.2, S.uni.show.value + dt * 0.5); ping += dt; if (on && ping > 7) ping = 0; u.ping.value = ping;
+    size(); t += dt; u.t.value = t; S.uni.t.value = t; S.live(t, dt, on || still ? 0 : clamp(((mx + 0.5) * vw - bustAt.x) / vw * 1.6, -1, 1), on || still ? 0 : clamp(((myy + 0.5) * vh - bustAt.y) / vh * 1.6, -1, 1), hot); S.uni.show.value = still ? 1.2 : Math.min(1.2, S.uni.show.value + dt * 0.5); ping += dt; if (on && ping > 7) ping = 0; u.ping.value = ping;
     if (on) { S.g.rotation.y = 0; drive(dt); chase(); } else homeView();
     const k = snap ? 1 : 1 - Math.exp(-dt * (on ? 3.2 : 2.6)); cam.position.lerp(eye, k); lookNow.lerp(look, k); cam.lookAt(lookNow);
     dome.position.copy(cam.position); sea.position.set(cam.position.x, 0, cam.position.z);
     const h = waveAt(my.x, my.z, t), f = waveAt(my.x + Math.sin(my.a) * 2, my.z + Math.cos(my.a) * 2, t); u.me.value.set(my.x, 0, my.z); B.g.visible = on; wake.visible = on;
-    B.g.position.set(my.x, h + 0.25 + my.v * 0.025, my.z); B.g.rotation.set(-(f - h) * 0.35 - my.v * 0.006, my.a, -my.s * 0.2, 'YXZ'); B.sails.forEach((s) => { s.scale.x = 0.4 + my.v * 0.07; s.rotation.y = 0.75 + my.s * 0.3; }); B.ring.material.emissiveIntensity = 1.2 + my.v * 0.08; B.cap.head.rotation.set(-0.2, my.s * 0.5, 0); B.flag.rotation.y = Math.sin(t * 6) * 0.25;
+    B.g.position.set(my.x, h + 0.25 + my.v * 0.025, my.z); B.g.rotation.set(-(f - h) * 0.35 - my.v * 0.006, my.a, -my.s * 0.2, 'YXZ'); B.sails.forEach((s) => { s.scale.x = 0.4 + my.v * 0.07; s.rotation.y = 0.75 + my.s * 0.3; }); B.ring.material.emissiveIntensity = 1.2 + my.v * 0.08; if (on) { if (t > moodEnd) mood = Math.abs(my.v) > 15.5 ? 'point' : 'hips'; B.cap.act(mood, t, dt, my.s); } B.flag.rotation.y = Math.sin(t * 6) * 0.25;
     for (const p of list) if (p.tick && (on || !frames)) p.tick(t); for (const o of orbs) { o.g.position.y = waveAt(o.at[0], o.at[1], t); o.r.rotation.set(t * 0.9 + o.i, t * 0.6, 0); o.g.children[0].rotation.y = t; }
     if (party) { party.k += dt; party.o.material.opacity = Math.max(0, 1 - party.k / 7); const p = party.o.geometry.attributes.position; for (let i = 0; i < p.count; i++) { party.v[i * 3 + 1] -= dt * 5; for (let j = 0; j < 3; j++) p.array[i * 3 + j] += party.v[i * 3 + j] * dt; } p.needsUpdate = true; if (party.k > 7) { scene.remove(party.o); party = null; } }
-    R.render(scene, cam); if (on) { tags(); if (frames % 3 === 0) chart(); } frames++;
+    R.render(scene, cam);
+    if (on) sayAt.set(B.g.position.x, B.g.position.y + 4.6, B.g.position.z).project(cam); else { sayAt.set(0, 10.6, 0).project(cam); bustAt.x = ((sayAt.x + 1) / 2) * vw; bustAt.y = ((1 - sayAt.y) / 2) * vh; bustAt.r = vh * 0.24; }
+    { const w = say.offsetWidth, x = ((sayAt.x + 1) / 2) * vw, y = ((1 - sayAt.y) / 2) * vh; say.style.transform = `translate(${clamp(on ? x - w - 34 : x - w - vh * 0.13, 12, Math.max(12, vw - w - 12))}px,${clamp(on ? y - 30 : y - vh * 0.13, 66, vh - 80)}px)`; }
+    if (on) { tags(); if (frames % 3 === 0) chart(); } frames++;
   }
   function loop(now) {
     requestAnimationFrame(loop); const raw = (now - last) / 1000; last = now; if (!on && (!seen || (still && frames > 3 && vw === canvas.clientWidth))) return;
@@ -369,6 +396,8 @@ export async function createWorld({ canvas, labels, stick, map, ports, skills, f
   return {
     play(v2) { on = v2; docked = null; goal = null; drag = null; stick.style.display = 'none'; for (const k in keys) keys[k] = 0; if (!on) my.v = 0; },
     sailTo(id) { goal = list.find((p) => p.id === id) || null; if (goal && goal === docked) goal = null; },
+    mood(m, sec = 1.6) { feelCap(m, sec); }, feel(k) { S.feel(k); }, hot(v2) { hot = v2; },
+    onBust: (x, y) => !on && Math.hypot(x - bustAt.x, (y - bustAt.y) * 0.62) < bustAt.r,
     mark(id) { const p = list.find((q) => q.id === id); if (p) p.el.className = 'got'; },
     celebrate() { const n = 500, p = new Float32Array(n * 3), c = new Float32Array(n * 3), q = new Float32Array(n * 3), k = new T.Color(); for (let i = 0; i < n; i++) { p.set([my.x, 8, my.z], i * 3); const a = Math.random() * TAU, s = 3 + Math.random() * 9; q.set([Math.cos(a) * s, 8 + Math.random() * 13, Math.sin(a) * s], i * 3); k.set([C.sun, C.peach, C.foam, C.glass][i % 4]); c.set([k.r, k.g, k.b], i * 3); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('color', new T.BufferAttribute(c, 3)); const o = new T.Points(g, new T.PointsMaterial({ size: 0.42, vertexColors: true, transparent: true })); o.frustumCulled = false; scene.add(o); party = { o, v: q, k: 0 }; },
     get boat() { return { ...my, goal: goal?.id, docked: docked?.id }; },

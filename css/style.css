@@ -57,6 +57,8 @@ dt{font-weight:600}dd{margin:0;font:400 clamp(18px,2.3vw,28px)/1.35 var(--head)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);padding:24px max(5vw,20px)}
 footer button{min-height:44px;background:none;border:0;color:var(--peach);font:600 16px var(--body);text-decoration:underline;text-underline-offset:6px;cursor:pointer}
 
+#say{position:fixed;left:0;top:0;z-index:7;max-width:min(250px,60vw);padding:10px 16px;border-radius:14px 14px 3px 14px;background:var(--foam);color:var(--ink);font-weight:600;line-height:1.35;pointer-events:none;opacity:0;transition:opacity .2s}
+#say.on{opacity:1}.nogl #say{display:none}
 /* game */
 .game{overflow:hidden}.game #sea{z-index:5}.game header,.game main,.game footer{visibility:hidden}
 #hud{position:fixed;inset:0;z-index:6;pointer-events:none}#hud button,#hud a,#card,#ports{pointer-events:auto}
