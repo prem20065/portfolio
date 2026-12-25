@@ -2,6 +2,8 @@
 
 A 3D sea at dusk that you sail through, with a normal readable page underneath. Plain HTML, CSS and JavaScript, with no build step.
 
+Live address once GitHub Pages is on: https://prem20065.github.io/portfolio/
+
 ## Run it
 
 ```bash
