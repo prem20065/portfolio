@@ -162,10 +162,10 @@ const build = {
 
 // ---------- captain and boat ----------
 function captain() {
-  const g = new T.Group(), skin = mat(0x6e4128, { flatShading: false, roughness: 0.6 }), suit = mat(0x232c38, { flatShading: false }), hair = mat(0x0c0a0c);
+  const g = new T.Group(), skin = mat(0x6e4128, { flatShading: false, roughness: 0.6 }), suit = mat(0x17181c, { flatShading: false }), hair = mat(0x0c0a0c);
   for (const s of [-1, 1]) { add(g, new T.CapsuleGeometry(0.13, 0.62, 4, 10), suit, s * 0.16, 0.45); add(g, box(0.2, 0.12, 0.38), 0x120d0c, s * 0.16, 0.06, 0.06); }
   const body = add(g, new T.CapsuleGeometry(0.33, 0.55, 6, 16), suit, 0, 1.2); body.scale.z = 0.66;
-  add(g, box(0.27, 0.62, 0.06), 0xf4f4f2, 0, 1.3, 0.2); add(g, box(0.08, 0.5, 0.03), 0xa81e22, 0, 1.33, 0.24);
+  add(g, box(0.27, 0.62, 0.06), 0xf4f4f2, 0, 1.3, 0.2); add(g, box(0.08, 0.5, 0.03), 0x101114, 0, 1.33, 0.24); add(g, box(0.1, 0.03, 0.035), 0xe0a550, 0, 1.36, 0.245); add(g, box(0.27, 0.32, 0.075), 0x3d3f46, 0, 1.13, 0.2);
   for (const s of [-1, 1]) { add(g, box(0.12, 0.66, 0.07), suit, s * 0.15, 1.3, 0.225, 0, 0, s * -0.2); }
   add(g, cyl(0.12, 0.13, 0.2, 10), skin, 0, 1.76); const head = new T.Group(); head.position.y = 2.1; g.add(head);
   add(head, new T.SphereGeometry(0.29, 20, 16), skin).scale.set(0.92, 1.12, 0.95);
@@ -228,11 +228,11 @@ async function bust(url) {
       if(w<.03||w<.92*(1.-l)+.02) discard;
       vec3 c=texture2D(map,u).rgb;
       float g=dot(c,vec3(.3,.59,.11));
-      float face=smoothstep(.44,.5,u.y); c=mix(vec3(g),c,.86)*mix(1.22,1.1,face); c=mix(c,c*vec3(1.06,.98,.92)+vec3(.0,.02,.03),.8);
+      float face=smoothstep(.44,.5,u.y); c=mix(vec3(g),c,.86)*mix(1.22,1.08,face); c=mix(c,c*vec3(1.06,.98,.92)+vec3(.0,.02,.03),.8);
       vec3 line=mix(vec3(1.,.77,.59),vec3(.93,.96,.95),l);
       c=mix(c,line*(.45+g*.8),smoothstep(.8,.3,w));
-      c+=vec3(1.,.55,.32)*pow(clamp(1.-abs(n.z),0.,1.),2.)*.35*(1.-face*.6);
-      float sweep=exp(-pow((u.y-fract(t*.11)*1.5+.2)*26.,2.)); c+=vec3(1.,.8,.6)*sweep*.28*(1.-face*.85);
+      c+=vec3(1.,.55,.32)*pow(clamp(1.-abs(n.z),0.,1.),2.)*.35*(1.-face*.9);
+      float sweep=exp(-pow((u.y-fract(t*.11)*1.5+.2)*26.,2.)); c+=vec3(1.,.8,.6)*sweep*.28*(1.-face);
       if(!gl_FrontFacing) c=mix(vec3(.04,.2,.25),vec3(1.,.77,.59),step(.72,l)*.8);
       gl_FragColor=vec4(c,1.);
     }` }));
