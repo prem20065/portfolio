@@ -16,6 +16,7 @@ Everything about projects, places, skills and hackathons is in `js/data.js`; the
 - `js/main.js`: page content, the enquiry form and the game panels.
 - `js/world.js`: the 3D world. It loads only when someone starts driving.
 - `tools/shots.cjs`: re-photographs the islands into `assets/islands` after a change.
+- `tools/stamp.cjs`: run `node tools/stamp.cjs` before every push, so returning visitors get matching files instead of old saved ones.
 
 The enquiry form has no server. It writes an email and opens it in the visitor's own mail app.
 
