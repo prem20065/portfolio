@@ -1,6 +1,7 @@
-import { me, projects, places, skills, hackathons, wants, paces } from './data.js?v=966f500d';
-import { rides, ride, journey } from './rides.js?v=966f500d';
-import { face } from './face.js?v=966f500d';
+import { me, projects, places, skills, hackathons, wants, paces } from './data.js?v=cf6a8e0c';
+import { rides, ride, journey } from './rides.js?v=cf6a8e0c';
+import { face } from './face.js?v=cf6a8e0c';
+import { visits } from './visits.js?v=cf6a8e0c';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -34,6 +35,7 @@ pass.addEventListener('submit', (e) => {
   for (const f of [name, mail, idea]) f.setAttribute('aria-invalid', f === bad?.[0]);
   if (bad) { $('#oops').textContent = bad[1]; bad[0].focus(); return; }
   const want = pick1('want'), body = `Hi Prem,\n\n${idea.value.trim()}\n\nWhat I need: ${want}\nWhen: ${paces[pick1('pace')].text}${$('#f-budget').value.trim() ? `\nBudget: ${$('#f-budget').value.trim()}` : ''}\n\n${name.value.trim()}\n${mail.value.trim()}`;
+  dispatchEvent(new Event('enquiry'));
   const url = `mailto:${me.email}?subject=${encodeURIComponent(`${want} project from ${name.value.trim()}`)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
   $('#letter').value = body; $('#again-mail').href = url; pass.classList.add('done'); $('#sent').hidden = false; $('#sent').focus({ preventScroll: true }); $('#sent').scrollIntoView({ block: 'center' });
   location.href = url;
@@ -106,7 +108,7 @@ function pick(s) {
 function hint(t, ms) { const h = $('#hint'); h.textContent = t; h.style.opacity = 1; clearTimeout(hintT); hintT = setTimeout(() => { h.style.opacity = 0; }, ms); }
 
 let loading = null;
-const load = () => loading ||= import('./world.js?v=966f500d').then(({ createWorld }) => createWorld({ canvas: $('#sea'), labels: $('#labels'), stick: $('#stick'), map: $('#map'), ports, skills, found, dock, pick, say: $('#say'), event: () => say('bump') })).then((w) => { world = w; window.world = w; return w; });
+const load = () => loading ||= import('./world.js?v=cf6a8e0c').then(({ createWorld }) => createWorld({ canvas: $('#sea'), labels: $('#labels'), stick: $('#stick'), map: $('#map'), ports, skills, found, dock, pick, say: $('#say'), event: () => say('bump') })).then((w) => { world = w; window.world = w; return w; });
 let current = 'boat';
 function board(k, quiet) { current = k; world.board(k); document.querySelectorAll('#garage button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === k)); if (!quiet) { say(k); chime([330, 440, 587]); world.mood('cheer', 1.4); } }
 async function enter(to, by) {
@@ -155,4 +157,5 @@ document.querySelectorAll('.portrait').forEach((p) => p.addEventListener('click'
 face($('header'), react).catch((e) => console.warn('code portrait skipped:', e));
 setTimeout(() => react('hello', 3200), 1800);
 addEventListener('scroll', () => { if (!playing && scrollY > 260) $('#say').classList.remove('on'); }, { passive: true });
+visits();
 if (location.hash === '#world') enter();

@@ -15,6 +15,7 @@ Everything about projects, places, skills and hackathons is in `js/data.js`; the
 - `js/rides.js`: the vehicles, the landscapes between sections and the scroll journey.
 - `js/main.js`: page content, the enquiry form and the game panels.
 - `js/world.js`: the 3D world. It loads only when someone starts driving.
+- `js/visits.js`: the visitor counter. It runs only on the live site and uses no cookies.
 - `tools/shots.cjs`: re-photographs the islands into `assets/islands` after a change.
 - `tools/stamp.cjs`: run `node tools/stamp.cjs` before every push, so returning visitors get matching files instead of old saved ones.
 
