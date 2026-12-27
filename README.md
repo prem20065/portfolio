@@ -1,25 +1,24 @@
-# Prem Kumar, portfolio
+# Prem Kumar
 
-A 3D sea at dusk that you sail through, with a normal readable page underneath. Plain HTML, CSS and JavaScript, with no build step.
+A portfolio you travel through. The first screen is a cartoon portrait split in two: one half drawn, the other half made of code. Drag the line to change sides. Below it, a car, train, plane, boat and rocket carry you between sections, and the same vehicles can be driven around a 3D world where every project is an island.
 
-Live address once GitHub Pages is on: https://prem20065.github.io/portfolio/
+Live at https://prem20065.github.io/portfolio/
+
+## Change what it says
+
+Everything about projects, places, skills and hackathons is in `js/data.js`; the page and the 3D world both read it. To show a prize, add `result: 'First place'` to a hackathon.
+
+## Files
+
+- `index.html`, `css/style.css`: the page. The cartoon is the inline drawing `#toon`.
+- `js/face.js`: the draggable split and the half made of code, sampled live from the cartoon.
+- `js/rides.js`: the vehicles, the landscapes between sections and the scroll journey.
+- `js/main.js`: page content, the enquiry form and the game panels.
+- `js/world.js`: the 3D world. It loads only when someone starts driving.
+- `tools/shots.cjs`: re-photographs the islands into `assets/islands` after a change.
+
+The enquiry form has no server. It writes an email and opens it in the visitor's own mail app.
 
 ## Run it
 
-```bash
-python3 -m http.server 8080
-```
-
-Open http://localhost:8080. Opening `index.html` directly won't work, because browsers block modules from `file://`.
-
-## Change it
-
-- `js/data.js`: all projects, skills, experience and contact links. `email` and `linkedin` are set here; empty either one to hide its button.
-- `index.html`: the intro and about text, and the logbook entries.
-- `js/world.js`: the sea, islands, boat and bust. `js/main.js`: the page, score and cards.
-- `tools/shots.cjs`: retakes the island pictures after you change a model.
-
-## Credits
-
-- The bust and engraving come from one photo, with depth measured by Meta's [MapAnything](https://github.com/facebookresearch/map-anything) (`map-anything-apache` weights, Apache 2.0). The suit, shades and haircut are painted on in code.
-- [three.js](https://threejs.org) 0.188.0 is bundled in `vendor/` (MIT).
+`python3 -m http.server 8080`, then open http://localhost:8080. There is no build step. three.js is in `vendor/` (MIT licence).
