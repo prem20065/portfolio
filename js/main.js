@@ -147,7 +147,7 @@ addEventListener('keydown', (e) => { const k = playing && Object.keys(garage)[+e
 
 // ---------- the page: the journey, the split face, and small reactions ----------
 journey((k) => enter(undefined, k));
-const head = $('#toon #head');
+const head = { getBoundingClientRect() { const r = $('#toon').getBoundingClientRect(); return { right: r.left + r.width * 0.75, top: r.top + r.height * 0.04 }; } };
 const react = (k, ms) => { if (playing || scrollY > innerHeight * 0.7) return; const f = head.getBoundingClientRect(), b = $('#say'); say(k, ms); const w = b.offsetWidth; b.style.transform = `translate(${Math.max(12, Math.min(innerWidth - w - 12, f.right + 6))}px,${Math.max(80, f.top + 10)}px)`; for (const el of document.querySelectorAll('.portrait')) { el.classList.remove('nod'); void el.offsetWidth; el.classList.add('nod'); } };
 const on = (el, k) => { el.addEventListener('pointerenter', () => react(k)); el.addEventListener('focus', () => { if (el.matches(':focus-visible')) react(k); }); };
 on($('#enter'), 'enter'); on($('header .btn'), 'ask'); for (const k of ['projects', 'skills', 'hackathons']) on($(`nav a[href="#${k}"]`), k);

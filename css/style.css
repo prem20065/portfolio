@@ -27,8 +27,8 @@ header{--s:50%;position:relative;height:calc(100svh - 88px);min-height:560px;max
 .half{position:absolute;inset:0;overflow:hidden}
 .l{background:var(--lilac);clip-path:inset(0 calc(100% - var(--s)) 0 0)}.r{background:var(--ink);color:var(--foam);clip-path:inset(0 0 0 var(--s))}
 .paint{position:absolute;left:0;top:0;width:62%;height:100%}
-.portrait{position:absolute;left:50%;bottom:0;height:min(94%,56vw);aspect-ratio:800/860;transform:translateX(-50%);transform-origin:50% 100%}
-.portrait svg,.portrait canvas{width:100%;height:100%;display:block}
+.portrait{position:absolute;left:50%;bottom:-18px;height:min(94%,56vw);aspect-ratio:900/862;translate:var(--lx,0px) 0;transition:translate .5s cubic-bezier(.2,.8,.2,1);transform:translateX(-50%);transform-origin:50% 100%}
+.portrait img,.portrait canvas{width:100%;height:100%;display:block}
 .copy{position:absolute;z-index:1;top:50%;transform:translateY(-58%);width:min(25vw,330px);display:grid;gap:14px}
 .l .copy{left:max(4vw,16px)}.r .copy{right:max(4vw,16px);text-align:right;justify-items:end}
 .word{font:400 clamp(30px,4.7vw,76px)/1 var(--head)}.r .word{color:var(--lime);font-family:var(--mono);font-weight:700;letter-spacing:-.05em;font-size:clamp(32px,5.2vw,84px)}
