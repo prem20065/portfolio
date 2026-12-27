@@ -62,13 +62,13 @@ function chime(notes) {
 }
 // ---------- what he says, and how he reacts ----------
 const talk = {
-  hello: 'Hi, I’m Prem.', enter: 'Keys are in it.', ask: 'Tell me everything.', projects: 'Good choice. Six of them.', skills: 'Python first, always.', hackathons: 'Sleep is optional.',
+  hello: 'Hi, I’m Prem.', enter: 'Keys are in it.', ask: 'Tell me everything.', projects: 'Good choice. Seven of them.', skills: 'Python first, always.', hackathons: 'Sleep is optional.',
   toon: 'All drawn, no bugs.', code: 'This is my true form.', half: 'Best of both.',
   poke: ['I’m listening.', 'Fresh haircut, thanks.', 'Drag the line, go on.', 'That smile is hand-drawn.', 'Half of me is JavaScript.'],
   bump: ['Mind the paint!', 'That was a rock.', 'We meant to do that.'], skill: ['Got one!', 'Nice catch.', 'That goes in the luggage.'],
   start: 'All aboard.', go: 'Setting a course.', done: 'We found it all!', again: 'Back here again.',
   boat: 'Sails up.', car: 'It floats. Don’t ask.', train: 'No tracks needed.', plane: 'Better view up here.', rocket: 'Hold on tight!',
-  about: 'Bigger than I remember.', medhub: 'Most urgent first.', jarvis: 'At your service.', sandsentinel: 'Always watching.', 'rail-radar': 'Right on time.', 'air-canvas': 'Look, no brush.', 'email-automation': 'You’ve got mail.', education: 'Back to class.', hackathons2: 'Coffee first.', contact2: 'Say hello!', work: 'My first internship.',
+  about: 'Bigger than I remember.', medhub: 'Most urgent first.', jarvis: 'At your service.', 'tgr-event-ops': 'Lights, truck, action.', sandsentinel: 'Always watching.', 'rail-radar': 'Right on time.', 'air-canvas': 'Look, no brush.', 'email-automation': 'You’ve got mail.', education: 'Back to class.', hackathons2: 'Coffee first.', contact2: 'Say hello!', work: 'My first internship.',
 };
 let sayT; const turn = {};
 function say(k, ms = 2200) {

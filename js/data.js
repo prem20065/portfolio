@@ -5,17 +5,20 @@ export const me = {
   linkedin: 'https://www.linkedin.com/in/prem-kumar-769379219',
 };
 
-// at: [x, z] position in the sea, r: island radius, kind: which model world.js builds there
 // at: [x, z] position in the world, r: island radius, kind: which model world.js builds there
 export const projects = [
   { id: 'medhub', name: 'MedHub+', kind: 'med', at: [58, 34], r: 9,
     line: 'Tells a hospital who needs a doctor first.',
     text: 'AI patient triage and hospital management, built with my team for the Kanini Hackathon. Patients describe symptoms by typing or speaking in one of six languages, and each gets a risk level and a priority score that orders the live queue.',
     tags: ['React', 'Node.js', 'SQLite', 'Tailwind'], url: 'https://github.com/subash26s/med_link' },
+  { id: 'tgr-event-ops', name: 'TGR Event Ops', kind: 'stage', at: [-46, 48], r: 9,
+    line: 'Runs an events business from two phones.',
+    text: 'One app for the owner and one for the staff of an LED and events company. Together they keep track of events, crew, vehicles, bills, expenses and payments, in English or Tamil.',
+    tags: ['JavaScript', 'Supabase', 'Cloudflare Workers'], url: '' },
   { id: 'jarvis', name: 'Jarvis', kind: 'jarvis', at: [16, -62], r: 8,
-    line: 'A voice assistant you simply talk to.',
-    text: 'A Python voice agent built on LiveKit. It listens in real time, filters out background noise, thinks with a Google language model and answers out loud.',
-    tags: ['Python', 'LiveKit Agents', 'Google LLM'], url: '' },
+    line: 'Say “Hey Jarvis” and my PC gets to work.',
+    text: 'A voice assistant that lives on my computer. Call its name or hold a hotkey, then ask it to open an app, check the system or answer a question, and it replies out loud. In a noisy room it checks that it really heard its name, so songs and videos don’t set it off.',
+    tags: ['Python', 'Whisper', 'Wake word'], url: '' },
   { id: 'sandsentinel', name: 'SandSentinel', kind: 'sand', at: [76, -62], r: 9,
     line: 'Spots river sand mining from space. In progress.',
     text: 'I’m building this now. It uses satellite data to trace sand mining in Tamil Nadu’s riverbeds: optical images by day, and radar that also sees at night and through cloud. It will flag digging outside approved quarries for officials to check. I’m comparing four models, from a random forest to the Prithvi foundation model.',

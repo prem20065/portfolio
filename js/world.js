@@ -128,6 +128,17 @@ const build = {
     for (let i = 0; i < 7; i++) add(g, box(1.35, 0.06, 0.92), m, -3.4 + (i % 2) * 0.1, 2 + i * 0.09, 1.6, 0, i * 0.5);
     return (t) => es.forEach((e, i) => { const u = (t * 0.075 + i / 12) % 1, a = i * 2.4 + u * 2.2, r = 0.2 + u * 8.5; e.position.set(Math.cos(a) * r, 5.2 + Math.sin(u * Math.PI) * 5, 1.6 * (1 - u) + Math.sin(a) * r); e.rotation.set(Math.sin(t + i) * 0.4, -a, Math.sin(t * 1.4 + i) * 0.25); e.scale.setScalar(Math.min(1, u * 8, (1 - u) * 6) + 0.001); });
   },
+  stage(g) {
+    const p = new T.Group(); p.position.y = 2.1; g.add(p); add(p, box(8.4, 0.7, 4.2), C.ink, 0, 0, -1.4); add(p, box(8.4, 0.12, 0.12), glow(C.sun, 1.2), 0, 0.3, 0.72);
+    for (const x of [-4, 4]) add(p, box(0.3, 6.2, 0.3), C.foam, x, 3.3, -2.4); add(p, box(8.3, 0.3, 0.3), C.foam, 0, 6.4, -2.4); add(p, box(7.4, 4.5, 0.25), C.ink, 0, 3.6, -2.4);
+    const W = 14, H = 8, led = new T.InstancedMesh(box(0.42, 0.42, 0.1), new T.MeshBasicMaterial(), W * H), m = new T.Matrix4(), hues = [C.ink, C.pink, C.sun, C.peach].map((c) => new T.Color(c));
+    for (let i = 0; i < W * H; i++) led.setMatrixAt(i, m.makeTranslation((i % W - 6.5) * 0.5, 1.85 + Math.floor(i / W) * 0.5, -2.2)); led.frustumCulled = false; p.add(led);
+    const spots = [-2.6, 0, 2.6].map((x, i) => add(p, cyl(0.24, 0.32, 0.5, 10), glow([C.sun, C.peach, C.pink][i], 1.3), x, 6.1, -1.9, 0.5));
+    for (const x of [-3.5, 3.5]) { add(p, box(0.9, 1.7, 0.8), C.teal, x, 1.2, 0); add(p, cyl(0.28, 0.28, 0.1, 14), C.foam, x, 1.4, 0.42, Math.PI / 2); }
+    const v = new T.Group(); v.position.set(1.2, 1.75, 4.2); v.rotation.y = 0.25; g.add(v); add(v, box(2.8, 1.7, 1.5), C.foam, 0.5, 1.45); add(v, box(2.82, 0.4, 1.52), C.pink, 0.5, 1.2); add(v, box(1.1, 1.25, 1.45), C.sun, -1.55, 1.2); add(v, box(0.1, 0.55, 1.2), C.ink, -2.1, 1.45);
+    for (const x of [-1.5, 1.2]) for (const z of [-0.75, 0.75]) add(v, cyl(0.42, 0.42, 0.28, 14), C.ink, x, 0.42, z, Math.PI / 2);
+    return (t) => { for (let i = 0; i < W * H; i++) { const x = i % W, y = Math.floor(i / W), h = 4 + 3 * Math.sin(t * 2.2 + x * 0.7) * Math.cos(t * 1.3 + x * 0.35); led.setColorAt(i, hues[y > h ? 0 : y < 3 ? 1 : y < 5 ? 2 : 3]); } led.instanceColor.needsUpdate = true; spots.forEach((o, i) => { o.rotation.z = Math.sin(t * 1.5 + i) * 0.5; }); };
+  },
   office(g) {
     const win = (nx, ny) => paint(nx * 16, ny * 16, (c, w, h) => { c.fillStyle = '#3a1460'; c.fillRect(0, 0, w, h); for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { c.fillStyle = (x * 7 + y * 5 + x * y) % 5 < 3 ? '#ffd9a8' : '#6a2ba6'; c.fillRect(x * 16 + 3, y * 16 + 3, 10, 9); } });
     for (const [x, z, w, h] of [[-2, -1, 2.6, 6.4], [1.2, -2, 2.3, 4.4], [0.6, 1.6, 2.6, 2.8]]) { const tx = win(5, Math.round(h * 2)), m = new T.MeshStandardMaterial({ map: tx, emissiveMap: tx, emissive: 0xffffff, emissiveIntensity: 0.4 }); const top = mat(C.foam); add(g, box(w, h, w), [m, m, top, top, m, m], x, 1.9 + h / 2, z); }
@@ -280,7 +291,7 @@ export async function createWorld({ canvas, labels, stick, map, say, ports, skil
     const g = new T.Group(); g.position.set(p.at[0], 0, p.at[1]); g.rotation.y = p.kind === 'bust' ? 0 : Math.atan2(-p.at[0], -p.at[1]) * 0.55; scene.add(g);
     let tick = null; if (p.kind !== 'bust') { g.add(ground(p.r, i * 1.7 + 1)); tick = build[p.kind](g); }
     const el = document.createElement('span'); el.textContent = p.name; if (found.has(p.id)) el.className = 'got'; labels.append(el);
-    return { ...p, g, tick, el, top: p.kind === 'bust' ? 14 : { light: 14, college: 11.5, office: 11.5, canvas: 12, mail: 11.4, sand: 11.6, jarvis: 11.4, med: 11.4 }[p.kind] || 9.6 };
+    return { ...p, g, tick, el, top: p.kind === 'bust' ? 14 : { light: 14, college: 11.5, office: 11.5, canvas: 12, stage: 11, mail: 11.4, sand: 11.6, jarvis: 11.4, med: 11.4 }[p.kind] || 9.6 };
   });
   const orbs = skills.map((s, i) => {
     const g = new T.Group(); g.position.set(s.at[0], 0, s.at[1]); scene.add(g); add(g, ball(0.62, 0), glow(C.peach, 0.9), 0, 2.4); const r = add(g, new T.TorusGeometry(1.15, 0.06, 6, 32), glow(C.foam, 0.5), 0, 2.4); add(g, cyl(0.7, 0.9, 0.5, 10), C.sun, 0, 0.2); add(g, cyl(0.72, 0.72, 0.16, 10), C.foam, 0, 0.35);
@@ -375,7 +386,7 @@ export async function createWorld({ canvas, labels, stick, map, say, ports, skil
     celebrate() { const n = 500, p = new Float32Array(n * 3), c = new Float32Array(n * 3), q = new Float32Array(n * 3), k = new T.Color(); for (let i = 0; i < n; i++) { p.set([my.x, 8, my.z], i * 3); const a = Math.random() * TAU, s = 3 + Math.random() * 9; q.set([Math.cos(a) * s, 8 + Math.random() * 13, Math.sin(a) * s], i * 3); k.set([C.sun, C.peach, C.foam, C.glass][i % 4]); c.set([k.r, k.g, k.b], i * 3); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('color', new T.BufferAttribute(c, 3)); const o = new T.Points(g, new T.PointsMaterial({ size: 0.42, vertexColors: true, transparent: true })); o.frustumCulled = false; scene.add(o); party = { o, v: q, k: 0 }; },
     get boat() { return { ...my, goal: goal?.id, docked: docked?.id }; },
     // used by tools/shots.cjs to photograph each island for the project list
-    photo(id) { manual = true; const p = list.find((q) => q.id === id); size(); const pt = { canvas: 5.6, med: 9.2 }[p.kind] || 7.4; p.tick?.(pt); u.t.value = 7.4; const a = ['med', 'sand'].includes(p.kind) ? p.g.rotation.y + 0.4 : Math.atan2(-SUN.x, -SUN.z) + (p.at[0] > 0 ? 0.55 : -0.55), d = p.r * ({ canvas: 2.35 }[p.kind] || 2); cam.position.set(p.at[0] + Math.sin(a) * d, 6.8, p.at[1] + Math.cos(a) * d); cam.lookAt(p.at[0], p.top * 0.46, p.at[1]); dome.position.copy(cam.position); sea.position.set(cam.position.x, 0, cam.position.z); u.ping.value = 99; ride.g.visible = wake.visible = false; for (const c of ride.cars || []) c.visible = false; R.render(scene, cam); },
+    photo(id) { manual = true; const p = list.find((q) => q.id === id); size(); const pt = { canvas: 5.6, med: 9.2 }[p.kind] || 7.4; p.tick?.(pt); u.t.value = 7.4; const a = ['med', 'sand', 'stage'].includes(p.kind) ? p.g.rotation.y + 0.4 : Math.atan2(-SUN.x, -SUN.z) + (p.at[0] > 0 ? 0.55 : -0.55), d = p.r * ({ canvas: 2.35 }[p.kind] || 2); cam.position.set(p.at[0] + Math.sin(a) * d, 6.8, p.at[1] + Math.cos(a) * d); cam.lookAt(p.at[0], p.top * 0.46, p.at[1]); dome.position.copy(cam.position); sea.position.set(cam.position.x, 0, cam.position.z); u.ping.value = 99; ride.g.visible = wake.visible = false; for (const c of ride.cars || []) c.visible = false; R.render(scene, cam); },
     resume() { manual = false; },
   };
 }
