@@ -165,17 +165,26 @@ const build = {
 
 // ---------- captain and boat ----------
 function captain() {
-  const g = new T.Group(), skin = mat(0x8a4e2e, { flatShading: false, roughness: 0.65 }), tee = mat(C.peach, { flatShading: false, emissive: C.peach, emissiveIntensity: 0.28 }), hair = mat(0x150f1a, { flatShading: false }), fade = mat(0x3a2b45, { flatShading: false });
+  const g = new T.Group(), skin = mat(0x96502f, { flatShading: false, roughness: 0.65 }), tee = mat(0x2b2930, { flatShading: false, emissive: 0x2b2930, emissiveIntensity: 0.35 }), trim = mat(0x4a4652, { flatShading: false }), hair = mat(0x17131a, { flatShading: false, roughness: 0.55 }), fade = mat(0x4a2a22, { flatShading: false });
   for (const s of [-1, 1]) { add(g, new T.CapsuleGeometry(0.13, 0.62, 4, 10), 0x3a1f6e, s * 0.16, 0.45); add(g, box(0.2, 0.12, 0.38), C.foam, s * 0.16, 0.06, 0.06); }
-  const body = add(g, new T.CapsuleGeometry(0.33, 0.55, 6, 16), tee, 0, 1.2); body.scale.z = 0.66; add(g, cyl(0.335, 0.37, 0.52, 20), tee, 0, 0.86).scale.z = 0.7;
-  const vee = (a, m, z) => { const s = new T.Shape([new T.Vector2(-a, 0), new T.Vector2(a, 0), new T.Vector2(0, -a * 1.9)]); add(g, new T.ShapeGeometry(s), mat(m, { side: T.DoubleSide }), 0, 1.72, z, -0.12); }; vee(0.19, 0x8aa31c, 0.2); vee(0.14, 0x8a4e2e, 0.215);
+  const body = add(g, new T.CapsuleGeometry(0.33, 0.55, 6, 16), tee, 0, 1.2); body.scale.z = 0.66; add(g, cyl(0.332, 0.345, 0.36, 24), tee, 0, 0.94).scale.z = 0.7;
+  // the shirt's round collar, open neck and three buttons
+  const neck = add(g, new T.TorusGeometry(0.168, 0.02, 8, 36), trim, 0, 1.742, 0.04, Math.PI / 2 + 0.3); neck.scale.y = 1.05; const open = new T.Shape([new T.Vector2(-0.075, 0), new T.Vector2(0.075, 0), new T.Vector2(0, -0.17)]); add(g, new T.ShapeGeometry(open), skin, 0, 1.7, 0.236, -0.03);
+  add(g, box(0.085, 0.4, 0.012), trim, 0, 1.36, 0.222); for (const y of [1.48, 1.36, 1.24]) add(g, cyl(0.018, 0.018, 0.012, 10), 0xb9b3c4, 0, y, 0.232, Math.PI / 2);
   add(g, cyl(0.12, 0.13, 0.2, 10), skin, 0, 1.76); const head = new T.Group(); head.position.y = 2.1; g.add(head);
   add(head, new T.SphereGeometry(0.29, 24, 18), skin).scale.set(0.92, 1.12, 0.95);
-  for (const s of [-1, 1]) { add(head, ball(0.065, 1), skin, s * 0.275, -0.01, 0); add(head, new T.SphereGeometry(0.066, 12, 10), 0xffffff, s * 0.105, 0.03, 0.235); add(head, new T.SphereGeometry(0.04, 10, 10), 0x1d0d08, s * 0.1, 0.03, 0.275); add(head, new T.SphereGeometry(0.012, 6, 6), glow(0xffffff, 1), s * 0.1 + 0.014, 0.046, 0.312); add(head, box(0.13, 0.03, 0.03), hair, s * 0.105, 0.128, 0.25, 0, 0, s * -0.12); }
-  add(head, new T.ConeGeometry(0.04, 0.1, 6), skin, 0, -0.04, 0.29);
+  for (const s of [-1, 1]) { add(head, new T.SphereGeometry(0.075, 12, 10), skin, s * 0.28, -0.02, 0); add(head, new T.SphereGeometry(0.056, 18, 14), mat(0xffffff, { flatShading: false }), s * 0.1, 0.035, 0.23); add(head, new T.SphereGeometry(0.034, 14, 12), mat(0x2a120a, { flatShading: false }), s * 0.098, 0.035, 0.262); add(head, new T.SphereGeometry(0.012, 6, 6), glow(0xffffff, 1), s * 0.098 + 0.012, 0.048, 0.292);  }
+  add(head, new T.SphereGeometry(0.042, 12, 10), skin, 0, -0.035, 0.285).scale.set(1.15, 0.9, 1);
+  // eyebrows and moustache follow the curve of the head
+  const line = (pts, w) => add(head, new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(([x, y]) => new T.Vector3(x, y, 0.2755 * Math.sqrt(1 - (x / 0.267) ** 2 - (y / 0.325) ** 2) + 0.004))), 14, w, 7), hair);
+  for (const s of [-1, 1]) { line([[s * 0.045, 0.122], [s * 0.11, 0.142], [s * 0.172, 0.112]], 0.018); line([[s * 0.008, -0.082], [s * 0.06, -0.078], [s * 0.118, -0.102]], 0.0155); }
   const grin = new T.Shape(); grin.moveTo(-0.12, 0); grin.quadraticCurveTo(0, -0.03, 0.12, 0); grin.quadraticCurveTo(0.09, -0.12, 0, -0.12); grin.quadraticCurveTo(-0.09, -0.12, -0.12, 0); add(head, new T.ShapeGeometry(grin), mat(0x4a1220, { side: T.DoubleSide }), 0, -0.09, 0.29, 0.25); const teeth = add(head, new T.ShapeGeometry(grin), glow(0xffffff, 0.4), 0, -0.095, 0.294, 0.25); teeth.scale.set(0.9, 0.55, 1);
-  add(head, new T.SphereGeometry(0.3, 20, 12, 0, TAU, 0, 1.5), fade, 0, 0.05, -0.04, -0.34).scale.set(0.95, 1.02, 1); const top = add(head, new T.SphereGeometry(0.3, 20, 12, 0, TAU, 0, 1.25), hair, 0, 0.12, -0.02, -0.12); top.scale.set(0.88, 1.08, 0.98);
-  add(head, new T.CapsuleGeometry(0.075, 0.26, 4, 10), hair, 0.02, 0.3, 0.17, 0, 0, 1.45);
+  // faded sides, then thick waves swept up and back
+  add(head, new T.SphereGeometry(0.3, 20, 12, 0, TAU, 0, 1.5), fade, 0, 0.045, -0.03, -0.3).scale.set(0.91, 1.02, 0.97); add(head, new T.SphereGeometry(0.3, 20, 12, 0, TAU, 0, 1.2), hair, 0, 0.1, -0.03, -0.2).scale.set(0.94, 1.08, 1);
+  add(head, new T.SphereGeometry(0.25, 20, 14), hair, 0.01, 0.25, -0.01).scale.set(1.04, 0.68, 1.02);
+  const lock = (pts, w) => { const c = new T.CatmullRomCurve3(pts.map((v) => new T.Vector3(...v))), n = 20, geo = new T.TubeGeometry(c, n, w, 8), q = geo.attributes.position, o = new T.Vector3(), v = new T.Vector3(); for (let a = 0; a <= n; a++) { c.getPointAt(a / n, o); const k = 0.06 + 0.94 * Math.sin(Math.PI * Math.min(1, 0.12 + (a / n) * 0.88)) ** 0.6; for (let b = 0; b <= 8; b++) { const m = a * 9 + b; v.fromBufferAttribute(q, m).sub(o).multiplyScalar(k).add(o); q.setXYZ(m, v.x, v.y, v.z); } } geo.computeVertexNormals(); add(head, geo, hair); };
+  for (let i = 0; i < 7; i++) { const x = -0.21 + i * 0.066, e = Math.abs(i - 3) * 0.014, d = 1 - i * 0.13, w = i % 2 ? 0.02 : 0; lock([[x - 0.02, 0.2, 0.2 - e * 1.6], [x - 0.005, 0.3 + w, 0.265 - e * 1.8], [x + 0.06 * d, 0.385 + w - e, 0.2 - e], [x + 0.13 * d, 0.36 + w - e * 1.5, 0.07], [x + 0.12 * d, 0.27, -0.08]], 0.062); }
+  for (let i = 0; i < 5; i++) { const x = -0.18 + i * 0.075, w = i % 2 ? 0 : 0.022; lock([[x, 0.33, 0.1], [x + 0.03, 0.4 + w, 0.04], [x + 0.09, 0.39 + w, -0.08], [x + 0.08, 0.28, -0.2], [x + 0.03, 0.16, -0.25]], 0.066); }
   // arms: shoulder and elbow joints, so poses can blend
   const arms = [-1, 1].map((s) => {
     const sh = new T.Group(), el = new T.Group(); sh.position.set(s * 0.34, 1.52, 0); el.position.y = -0.46; g.add(sh); sh.add(el);

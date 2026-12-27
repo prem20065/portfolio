@@ -1,6 +1,6 @@
-import { me, projects, places, skills, hackathons, wants, paces } from './data.js?v=ffabe3f8';
-import { rides, ride, journey } from './rides.js?v=ffabe3f8';
-import { face } from './face.js?v=ffabe3f8';
+import { me, projects, places, skills, hackathons, wants, paces } from './data.js?v=966f500d';
+import { rides, ride, journey } from './rides.js?v=966f500d';
+import { face } from './face.js?v=966f500d';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -106,7 +106,7 @@ function pick(s) {
 function hint(t, ms) { const h = $('#hint'); h.textContent = t; h.style.opacity = 1; clearTimeout(hintT); hintT = setTimeout(() => { h.style.opacity = 0; }, ms); }
 
 let loading = null;
-const load = () => loading ||= import('./world.js?v=ffabe3f8').then(({ createWorld }) => createWorld({ canvas: $('#sea'), labels: $('#labels'), stick: $('#stick'), map: $('#map'), ports, skills, found, dock, pick, say: $('#say'), event: () => say('bump') })).then((w) => { world = w; window.world = w; return w; });
+const load = () => loading ||= import('./world.js?v=966f500d').then(({ createWorld }) => createWorld({ canvas: $('#sea'), labels: $('#labels'), stick: $('#stick'), map: $('#map'), ports, skills, found, dock, pick, say: $('#say'), event: () => say('bump') })).then((w) => { world = w; window.world = w; return w; });
 let current = 'boat';
 function board(k, quiet) { current = k; world.board(k); document.querySelectorAll('#garage button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === k)); if (!quiet) { say(k); chime([330, 440, 587]); world.mood('cheer', 1.4); } }
 async function enter(to, by) {
