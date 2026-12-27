@@ -91,18 +91,6 @@ const build = {
     for (let i = 0; i < 4; i++) add(g, cyl(0.6, 0.6, 0.3, 16), [C.sun, C.peach, C.glass, C.foam][i], -3.6 + i * 2.2, 2.05, 3.6);
     return (t) => { ribbons.forEach((r) => { const n = r.index.count, k = still ? 1 : clamp((t * 0.22) % 1.5, 0, 1); r.setDrawRange(0, Math.floor((n * k) / 42) * 42); }); h.rotation.z = Math.sin(t * 1.4) * 0.09; tip.scale.setScalar(1 + Math.sin(t * 5) * 0.15); };
   },
-  gravity(g) {
-    const p = new T.Group(); p.position.y = 7; g.add(p);
-    add(p, ball(1.9, 3), mat(C.sun, { flatShading: false })); add(p, ball(1.94, 1), new T.MeshBasicMaterial({ color: C.peach, wireframe: true, transparent: true, opacity: 0.35 }));
-    const ring = add(p, new T.RingGeometry(2.6, 3.7, 60), mat(C.peach, { side: T.DoubleSide, transparent: true, opacity: 0.85 }), 0, 0, 0, 1.25, 0.2); const ring2 = add(p, new T.RingGeometry(3.9, 4.1, 60), mat(C.foam, { side: T.DoubleSide }), 0, 0, 0, 1.25, 0.2);
-    // task card, notebook and timer in orbit
-    const card = new T.Group(), note = new T.Group(), clock = new T.Group(); p.add(card, note, clock);
-    add(card, box(1.5, 1.1, 0.12), C.foam); for (let i = 0; i < 3; i++) { add(card, box(0.16, 0.16, 0.05), C.sun, -0.52, 0.3 - i * 0.3, 0.08); add(card, box(0.8, 0.09, 0.05), C.ink, 0.12, 0.3 - i * 0.3, 0.08); }
-    add(note, box(1, 1.3, 0.25), C.teal); add(note, box(0.18, 1.34, 0.28), C.foam, -0.35);
-    add(clock, cyl(0.65, 0.65, 0.2, 24), C.foam, 0, 0, 0, Math.PI / 2); const hand = add(clock, box(0.08, 0.5, 0.06), C.sun, 0, 0.18, 0.14);
-    add(g, cyl(1.5, 2, 0.5, 8), C.foam, 0, 2.05); const beam = add(g, cyl(0.6, 1.3, 3.2, 20, 1), new T.MeshBasicMaterial({ color: C.peach, transparent: true, opacity: 0.22, depthWrite: false }), 0, 3.7);
-    return (t) => { p.position.y = 7.2 + Math.sin(t) * 0.25; ring.rotation.z = ring2.rotation.z = t * 0.2; [card, note, clock].forEach((o, i) => { const a = t * 0.5 + (i * TAU) / 3; o.position.set(Math.cos(a) * 4.9, Math.sin(a) * 1.4, Math.sin(a) * 4.4); }); hand.parent.children[1].rotation.z = -t; hand.position.set(Math.sin(t) * 0.2, Math.cos(t) * 0.2, 0.14); beam.material.opacity = 0.2 + Math.sin(t * 2) * 0.05; };
-  },
   sand(g) {
     const s = mat(C.sand); for (const [x, z, a, h] of [[-3.4, 1.5, 3.6, 2.6], [3.2, 2.6, 3, 1.8], [2.6, -3, 3.8, 3.2], [-2.8, -3.6, 2.8, 2]]) add(g, new T.ConeGeometry(a, h, 9), s, x, 1.8 + h / 2, z, 0, x);
     for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add(g, cyl(0.12, 0.16, 6.4, 6), C.wood, x * 0.85, 4.8, z * 0.85, z * -0.06, 0, x * 0.06);
@@ -123,19 +111,6 @@ const build = {
     const q = [C.sun, 0xff9a3d, C.peach, C.grass, C.grass].map((c, i) => { const o = new T.Group(); g.add(o); add(o, new T.CapsuleGeometry(0.32, 0.6, 4, 10), c, 0, 0.7); add(o, ball(0.3, 2), 0x8a4e2e, 0, 1.6); return o; });
     const van = new T.Group(); g.add(van); add(van, box(1, 1, 1.9), C.foam, 0, 0.8); add(van, box(0.9, 0.7, 0.7), C.glass, 0, 0.65, 1.2); add(van, box(1.03, 0.2, 1.92), C.sun, 0, 0.7); const lamp = add(van, box(0.6, 0.2, 0.25), glow(C.pink, 1).clone(), 0, 1.4, 0.4);
     return (t) => { x.rotation.y = t * 0.7; q.forEach((o, i) => { o.position.set(-3 + i * 1.5, 1.9 + Math.abs(Math.sin(t * 2 + i)) * 0.18, 2.6); }); const a = t * 0.4; van.position.set(Math.cos(a) * 5.6, 1.95, Math.sin(a) * 5.4); van.rotation.y = -a; lamp.material.emissiveIntensity = t % 0.6 < 0.3 ? 2 : 0.1; };
-  },
-  voice(g) {
-    const m = new T.Group(); m.position.y = 6.6; g.add(m); add(m, new T.CapsuleGeometry(1.25, 1.7, 6, 18), mat(C.sun, { flatShading: false }), 0, 0.6); for (let i = 0; i < 4; i++) add(m, new T.TorusGeometry(1.28, 0.06, 5, 28), C.ink, 0, 0.1 + i * 0.5, 0, Math.PI / 2);
-    add(m, new T.TorusGeometry(1.9, 0.16, 6, 30, Math.PI), C.foam, 0, 0.3, 0, 0, 0, Math.PI); add(g, cyl(0.16, 0.16, 3, 8), C.foam, 0, 3.6); add(g, cyl(1.3, 1.6, 0.4, 16), C.ink, 0, 2.1);
-    const bars = [...Array(30)].map((_, i) => { const a = (i / 30) * TAU; return add(g, box(0.3, 1, 0.3), i % 3 ? C.peach : C.pink, Math.cos(a) * 4.4, 3, Math.sin(a) * 4.4, 0, -a); });
-    return (t) => { m.rotation.y = t * 0.5; bars.forEach((b, i) => { const u = ((i / 30 - t * 0.12) % 1 + 1) % 1, h = 0.4 + (u < 0.2 ? [0.5, 0.2, 3.6, 0.9, 1.4, 0.3][Math.floor(u * 30)] || 0.3 : 0.2); b.scale.y += (h - b.scale.y) * 0.3; b.position.y = 1.9 + b.scale.y / 2; }); };
-  },
-  kids(g) {
-    const L = (s, bg) => new T.MeshStandardMaterial({ map: paint(64, 64, (c) => { c.fillStyle = bg; c.fillRect(0, 0, 64, 64); c.strokeStyle = '#2a0a2e'; c.lineWidth = 5; c.strokeRect(3, 3, 58, 58); c.fillStyle = '#2a0a2e'; c.font = '900 42px sans-serif'; c.textAlign = 'center'; c.fillText(s, 32, 47); }) });
-    for (const [s, bg, x, y, z] of [['A', '#d7f24a', -3, 2.8, 1.6], ['I', '#ff9a3d', -1.2, 2.8, 2.2], ['+', '#cdb8ff', -2.1, 4.5, 1.9]]) add(g, box(1.7, 1.7, 1.7), L(s, bg), x, y, z, 0, x * 0.2);
-    [C.sun, C.peach, C.pink, C.glass].forEach((c, i) => add(g, new T.TorusGeometry(5 - i * 0.55, 0.28, 8, 40, Math.PI), glow(c, 0.25), 0, 1.7, -2.6));
-    const b = new T.Group(); b.position.set(2.4, 1.9, 1.4); g.add(b); add(b, box(1.8, 1.8, 1.3), C.sun, 0, 1.7); add(b, box(1.4, 1.1, 1.1), C.foam, 0, 3.3); for (const s of [-1, 1]) { add(b, ball(0.18, 2), C.ink, s * 0.32, 3.4, 0.56); add(b, cyl(0.25, 0.3, 0.8, 8), C.ink, s * 0.5, 0.4); } add(b, cyl(0.04, 0.04, 0.7, 5), C.ink, 0, 4.2); add(b, ball(0.18, 1), glow(C.peach, 1.2), 0, 4.6); const arms = [-1, 1].map((s) => { const a = new T.Group(); a.position.set(s * 1.05, 2.3, 0); b.add(a); add(a, box(0.3, 1.4, 0.3), C.ink, 0, -0.6); return a; });
-    return (t) => { b.rotation.y = Math.sin(t) * 0.35; b.position.y = 1.9 + Math.abs(Math.sin(t * 3)) * 0.25; arms[1].rotation.z = 2.5 + Math.sin(t * 6) * 0.35; arms[0].rotation.z = -0.2; };
   },
   hack(g) {
     const scr = paint(256, 160, (c) => { c.fillStyle = '#2a0a2e'; c.fillRect(0, 0, 256, 160); [[14, 90, '#ff4a1c'], [30, 130, '#d7f24a'], [30, 70, '#cdb8ff'], [46, 150, '#fbf8ff'], [46, 100, '#d7f24a'], [30, 60, '#e3227a'], [14, 40, '#ff4a1c']].forEach(([x, n, f], i) => { c.fillStyle = f; c.fillRect(x, 14 + i * 20, n, 9); }); });
@@ -305,7 +280,7 @@ export async function createWorld({ canvas, labels, stick, map, say, ports, skil
     const g = new T.Group(); g.position.set(p.at[0], 0, p.at[1]); g.rotation.y = p.kind === 'bust' ? 0 : Math.atan2(-p.at[0], -p.at[1]) * 0.55; scene.add(g);
     let tick = null; if (p.kind !== 'bust') { g.add(ground(p.r, i * 1.7 + 1)); tick = build[p.kind](g); }
     const el = document.createElement('span'); el.textContent = p.name; if (found.has(p.id)) el.className = 'got'; labels.append(el);
-    return { ...p, g, tick, el, top: p.kind === 'bust' ? 14 : { light: 14, gravity: 12.5, college: 11.5, office: 11.5, canvas: 12, mail: 11.4, sand: 11.6, jarvis: 11.4, med: 11.4 }[p.kind] || 9.6 };
+    return { ...p, g, tick, el, top: p.kind === 'bust' ? 14 : { light: 14, college: 11.5, office: 11.5, canvas: 12, mail: 11.4, sand: 11.6, jarvis: 11.4, med: 11.4 }[p.kind] || 9.6 };
   });
   const orbs = skills.map((s, i) => {
     const g = new T.Group(); g.position.set(s.at[0], 0, s.at[1]); scene.add(g); add(g, ball(0.62, 0), glow(C.peach, 0.9), 0, 2.4); const r = add(g, new T.TorusGeometry(1.15, 0.06, 6, 32), glow(C.foam, 0.5), 0, 2.4); add(g, cyl(0.7, 0.9, 0.5, 10), C.sun, 0, 0.2); add(g, cyl(0.72, 0.72, 0.16, 10), C.foam, 0, 0.35);
@@ -400,7 +375,7 @@ export async function createWorld({ canvas, labels, stick, map, say, ports, skil
     celebrate() { const n = 500, p = new Float32Array(n * 3), c = new Float32Array(n * 3), q = new Float32Array(n * 3), k = new T.Color(); for (let i = 0; i < n; i++) { p.set([my.x, 8, my.z], i * 3); const a = Math.random() * TAU, s = 3 + Math.random() * 9; q.set([Math.cos(a) * s, 8 + Math.random() * 13, Math.sin(a) * s], i * 3); k.set([C.sun, C.peach, C.foam, C.glass][i % 4]); c.set([k.r, k.g, k.b], i * 3); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('color', new T.BufferAttribute(c, 3)); const o = new T.Points(g, new T.PointsMaterial({ size: 0.42, vertexColors: true, transparent: true })); o.frustumCulled = false; scene.add(o); party = { o, v: q, k: 0 }; },
     get boat() { return { ...my, goal: goal?.id, docked: docked?.id }; },
     // used by tools/shots.cjs to photograph each island for the project list
-    photo(id) { manual = true; const p = list.find((q) => q.id === id); size(); const pt = { gravity: 6.1, canvas: 5.6, med: 9.2 }[p.kind] || 7.4; p.tick?.(pt); u.t.value = 7.4; const a = ['med', 'kids', 'sand'].includes(p.kind) ? p.g.rotation.y + 0.4 : Math.atan2(-SUN.x, -SUN.z) + (p.at[0] > 0 ? 0.55 : -0.55), d = p.r * ({ canvas: 2.35, gravity: 2.3 }[p.kind] || 2); cam.position.set(p.at[0] + Math.sin(a) * d, 6.8, p.at[1] + Math.cos(a) * d); cam.lookAt(p.at[0], p.top * 0.46, p.at[1]); dome.position.copy(cam.position); sea.position.set(cam.position.x, 0, cam.position.z); u.ping.value = 99; ride.g.visible = wake.visible = false; for (const c of ride.cars || []) c.visible = false; R.render(scene, cam); },
+    photo(id) { manual = true; const p = list.find((q) => q.id === id); size(); const pt = { canvas: 5.6, med: 9.2 }[p.kind] || 7.4; p.tick?.(pt); u.t.value = 7.4; const a = ['med', 'sand'].includes(p.kind) ? p.g.rotation.y + 0.4 : Math.atan2(-SUN.x, -SUN.z) + (p.at[0] > 0 ? 0.55 : -0.55), d = p.r * ({ canvas: 2.35 }[p.kind] || 2); cam.position.set(p.at[0] + Math.sin(a) * d, 6.8, p.at[1] + Math.cos(a) * d); cam.lookAt(p.at[0], p.top * 0.46, p.at[1]); dome.position.copy(cam.position); sea.position.set(cam.position.x, 0, cam.position.z); u.ping.value = 99; ride.g.visible = wake.visible = false; for (const c of ride.cars || []) c.visible = false; R.render(scene, cam); },
     resume() { manual = false; },
   };
 }

@@ -14,7 +14,7 @@ $('#list').innerHTML = projects.map((p) => `
       <div class="go">${p.url ? `<a href="${esc(p.url)}">View the code</a>` : ''}<button class="sail" type="button" data-id="${p.id}">Drive there in 3D</button></div></div>
   </article>`).join('');
 $('#hold').innerHTML = skills.map((s) => `<div><dt>${esc(s.name)}</dt><dd>${s.list.map(esc).join(', ')}</dd></div>`).join('');
-$('#hacks').innerHTML = hackathons.map((h) => `<article><p>${esc(h.when)}</p><h3>${esc(h.name)}</h3><p class="role">${esc(h.result || h.role)}</p><p>${esc(h.text)}</p></article>`).join('');
+$('#hacks').innerHTML = hackathons.map((h) => `<article>${h.when ? `<p>${esc(h.when)}</p>` : ''}<h3>${esc(h.name)}</h3><p class="role">${esc(h.result || h.role)}</p><p>${esc(h.text)}</p></article>`).join('');
 $('#links').innerHTML = `<a class="btn line" href="mailto:${esc(me.email)}">${esc(me.email)}</a><a class="btn line" href="${esc(me.linkedin)}">LinkedIn</a><a class="btn line" href="${esc(me.github)}">GitHub</a>`;
 $('.rain').textContent = `from livekit import agents\n\nclass Jarvis(Agent):\n    async def on_voice(self, clip):\n        text = await self.hear(clip)\n        return await self.answer(text)\n\n<section class="ticket">\n  <h2>Where are we going?</h2>\n</section>\n\n.half { clip-path: inset(0 0 0 50%); }\n\nqueue.sort((a, b) =>\n  b.priority - a.priority);\n\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\n\n@app.route("/api/delays")\ndef delays():\n    return jsonify(rows)\n\nconst tip = hand.landmarks[8];\nctx.lineTo(tip.x, tip.y);`;
 
@@ -47,6 +47,7 @@ let found = new Set();
 try { found = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch { /* storage may be blocked */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...found])); } catch { /* fine */ } };
 const total = ports.length + skills.length;
+found = new Set([...found].filter((id) => ports.some((p) => p.id === id) || skills.some((s) => 's:' + s.name === id)));  // forget places that have since been removed
 const touch = matchMedia('(pointer:coarse)').matches;
 let world, playing = false, muted = false, audio, toastT, hintT;
 
@@ -61,13 +62,13 @@ function chime(notes) {
 }
 // ---------- what he says, and how he reacts ----------
 const talk = {
-  hello: 'Hi, I’m Prem.', enter: 'Keys are in it.', ask: 'Tell me everything.', projects: 'Good choice. Nine of them.', skills: 'Python first, always.', hackathons: 'Sleep is optional.',
+  hello: 'Hi, I’m Prem.', enter: 'Keys are in it.', ask: 'Tell me everything.', projects: 'Good choice. Six of them.', skills: 'Python first, always.', hackathons: 'Sleep is optional.',
   toon: 'All drawn, no bugs.', code: 'This is my true form.', half: 'Best of both.',
   poke: ['I’m listening.', 'Fresh haircut, thanks.', 'Drag the line, go on.', 'That smile is hand-drawn.', 'Half of me is JavaScript.'],
   bump: ['Mind the paint!', 'That was a rock.', 'We meant to do that.'], skill: ['Got one!', 'Nice catch.', 'That goes in the luggage.'],
   start: 'All aboard.', go: 'Setting a course.', done: 'We found it all!', again: 'Back here again.',
   boat: 'Sails up.', car: 'It floats. Don’t ask.', train: 'No tracks needed.', plane: 'Better view up here.', rocket: 'Hold on tight!',
-  about: 'Bigger than I remember.', medhub: 'Most urgent first.', jarvis: 'At your service.', sandsentinel: 'Always watching.', voicevitals: 'Say aah.', aurakids: 'Playtime!', 'rail-radar': 'Right on time.', 'air-canvas': 'Look, no brush.', gravityhub: 'Mind the orbit.', 'email-automation': 'You’ve got mail.', education: 'Back to class.', hackathons2: 'Coffee first.', contact2: 'Say hello!', work: 'My first internship.',
+  about: 'Bigger than I remember.', medhub: 'Most urgent first.', jarvis: 'At your service.', sandsentinel: 'Always watching.', 'rail-radar': 'Right on time.', 'air-canvas': 'Look, no brush.', 'email-automation': 'You’ve got mail.', education: 'Back to class.', hackathons2: 'Coffee first.', contact2: 'Say hello!', work: 'My first internship.',
 };
 let sayT; const turn = {};
 function say(k, ms = 2200) {

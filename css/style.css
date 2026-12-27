@@ -69,7 +69,7 @@ section{padding:clamp(52px,7vw,104px) max(4vw,16px,calc((100vw - 1280px)/2))}
 #hold dt{font-weight:800}#hold dd{margin:0;font:400 clamp(18px,2.2vw,29px)/1.3 var(--head)}
 
 #hacks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:clamp(32px,4vw,56px)}
-#hacks article{display:grid;gap:8px;align-content:start;background:var(--foam);color:var(--ink);border-radius:18px;padding:clamp(20px,2.4vw,32px)}#hacks article:first-child{background:var(--lime)}
+#hacks article{display:grid;gap:8px;align-content:start;background:var(--foam);color:var(--ink);border-radius:18px;padding:clamp(20px,2.4vw,32px)}#hacks article:first-child{background:var(--lime);grid-column:1/-1}#hacks article:first-child h3{font-size:clamp(26px,3.4vw,46px)}
 #hacks .role{font-weight:800}
 .log{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(40px,5vw,72px)}
 .log article{display:grid;gap:8px;align-content:start;padding-top:22px;border-top:4px dotted var(--lime)}.log p:first-child{color:var(--lime);font-weight:600}
